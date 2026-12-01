@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import {
   ChevronLeft,
@@ -121,49 +121,23 @@ function VideoPortfolioCard({
   onActivate: (id: string) => void;
   onDeactivate: () => void;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isInView, setIsInView] = useState(false);
   const [embedError, setEmbedError] = useState(false);
 
   const parsed = parseVideoEmbed(video.platformUrl);
   const initialThumbnail = video.thumbnail || parsed.defaultThumbnail || "";
   const [imgSrc, setImgSrc] = useState(initialThumbnail || FALLBACK_POSTER);
 
-  // Lazy-load poster media only when the card enters or nears the viewport
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el || typeof window === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const activeEmbedUrl = parsed.autoplayEmbedUrl || parsed.embedUrl;
   const shouldRenderIframe =
-    isInView && isActive && !embedError && Boolean(activeEmbedUrl);
+    isActive && !embedError && Boolean(activeEmbedUrl);
 
   return (
     <ScrollReveal
       delay={delay}
       className="w-[78vw] sm:w-[280px] lg:w-[calc((100%-72px)/4)] shrink-0 snap-start group relative rounded-xl overflow-hidden bg-white shadow-md border border-border-light flex flex-col hover-industrial-card"
     >
-      <div
-        ref={cardRef}
-        className="relative w-full aspect-[9/16] overflow-hidden bg-[#0f0d26]"
-      >
-        {!isInView ? (
-          <div className="w-full h-full animate-shimmer bg-surface-container-high" />
-        ) : shouldRenderIframe && activeEmbedUrl ? (
+      <div className="relative w-full aspect-[9/16] overflow-hidden bg-[#0f0d26]">
+        {shouldRenderIframe && activeEmbedUrl ? (
           <IframePlayer
             video={video}
             parsed={parsed}

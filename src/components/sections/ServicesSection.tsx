@@ -82,7 +82,6 @@ function ServiceCardImage({ src, alt }: { src: string; alt: string }) {
       src={imgSrc}
       alt={alt}
       fill
-      unoptimized
       sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
       className={`object-cover group-hover:scale-105 transition-transform duration-300 ease-industrial ${
         hasError ? "p-6 object-contain bg-surface-container-high opacity-80" : ""

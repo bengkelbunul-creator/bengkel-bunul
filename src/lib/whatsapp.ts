@@ -1,4 +1,5 @@
 import { ReservationFormData } from "./validations";
+import { getSiteHost } from "./site";
 
 export function formatWhatsAppMessage(data: ReservationFormData): string {
   const waktuText =
@@ -18,7 +19,7 @@ export function formatWhatsAppMessage(data: ReservationFormData): string {
 📋 *Keluhan:* ${data.keluhan}
 📅 *Rencana Datang:* ${data.tanggal}, ${waktuText}
 
-_Mohon konfirmasi ketersediaan antrean teknisi. Dikirim melalui website resmi bengkelbunul.com_`;
+_Mohon konfirmasi ketersediaan antrean teknisi. Dikirim melalui website resmi ${getSiteHost()}_`;
 }
 
 export function generateWhatsAppURL(data: ReservationFormData): string {

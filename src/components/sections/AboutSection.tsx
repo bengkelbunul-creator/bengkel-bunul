@@ -31,7 +31,6 @@ function AboutCardImage({
       src={imgSrc}
       alt={alt}
       fill
-      unoptimized
       sizes={sizes}
       className={`${className} ${
         hasError ? "p-6 object-contain bg-surface-container-high opacity-80" : ""
