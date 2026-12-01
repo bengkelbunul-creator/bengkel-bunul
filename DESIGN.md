@@ -474,10 +474,10 @@ Sesuai PRD Seksi 3.8:
 |---|---|
 | **Background** | `secondary (#1E1B4B)` — sambungan visual dari Location Section |
 | **Border atas** | `1px solid #312E81` |
-| **Layout** | Grid 4 kolom: Logo+tagline, Link Nav, Layanan, Sosial Media |
+| **Layout** | Grid 4 kolom: Brand Info (Logo, tagline, badge & Media Sosial), Link Nav, Layanan Spesialis, Jam Operasional & WhatsApp |
 | **Teks** | `body-sm` (Inter 13px), warna `inverse-on-surface (#eff1f3)` |
 | **Link hover** | Warna `tertiary-accent (#FD9935)` |
-| **Sosial media** | Ikon 24px: TikTok, Instagram, YouTube — warna `inverse-on-surface`, hover `tertiary-accent` |
+| **Sosial media** | 3 tombol ikon ringkas (`44×44px`, ikon `20–24px`): TikTok, Instagram, YouTube di Kolom 1 (bawah badge) — warna `surface-container-high` / `inverse-on-surface`, hover `tertiary-accent` (`#FD9935`) |
 | **Copyright** | `body-sm`, warna `outline (#777584)`, separator `1px solid #312E81` di atas |
 
 ### Reservation Form Section
