@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, Public_Sans } from "next/font/google";
+import Script from "next/script";
+import { getGaMeasurementId } from "@/lib/analytics";
 import {
   BUSINESS_INFO,
   getGoogleMapsPlaceUrl,
   getSiteUrl,
+  isIndexingAllowed,
   OFFICIAL_SOCIAL_LINKS,
 } from "@/lib/site";
 import "./globals.css";
@@ -31,6 +34,8 @@ const publicSans = Public_Sans({
 
 const siteUrl = getSiteUrl();
 const googleMapsPlaceUrl = getGoogleMapsPlaceUrl();
+const allowIndexing = isIndexingAllowed();
+const gaMeasurementId = getGaMeasurementId();
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
@@ -46,6 +51,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  robots: allowIndexing
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
@@ -139,6 +147,17 @@ export default function RootLayout({
       </head>
       <body className="antialiased font-body bg-background text-on-surface">
         {children}
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)});`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

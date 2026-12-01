@@ -13,6 +13,7 @@ import {
   Compass,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { BUSINESS_INFO, getGoogleMapsPlaceUrl } from "@/lib/site";
 
 export function LocationSection() {
@@ -80,12 +81,14 @@ export function LocationSection() {
                     Hotline Servis / WhatsApp
                   </div>
                   <p className="font-body text-xs sm:text-sm text-surface-container-high mt-0.5">
-                    <a
+                    <TrackedLink
                       href={BUSINESS_INFO.phoneHref}
+                      eventName="phone_click"
+                      eventLocation="location"
                       className="text-white font-semibold underline decoration-white/40 underline-offset-2 hover:text-accent-amber-deep transition-colors"
                     >
                       {BUSINESS_INFO.phoneDisplay}
-                    </a>{" "}
+                    </TrackedLink>{" "}
                     (Layanan Konsultasi Cepat &amp; Booking)
                   </p>
                 </div>
@@ -125,15 +128,17 @@ export function LocationSection() {
 
             {/* Action Direct Directions */}
             <div className="pt-2">
-              <a
+              <TrackedLink
                 href={googleMapsPlaceUrl}
+                eventName="maps_click"
+                eventLocation="location_cta"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent-amber-deep hover:bg-tertiary-container text-white font-label text-sm font-bold transition-all ease-industrial shadow-[0_4px_12px_rgba(249,150,50,0.35)] group"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Petunjuk Arah Google Maps</span>
-              </a>
+              </TrackedLink>
             </div>
           </ScrollReveal>
 
@@ -191,14 +196,16 @@ export function LocationSection() {
                       Bunulrejo, Kec. Blimbing, Kota Malang
                     </div>
                   </div>
-                  <a
+                  <TrackedLink
                     href={googleMapsPlaceUrl}
+                    eventName="maps_click"
+                    eventLocation="location_pin"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-white text-xs font-label font-bold transition-colors"
                   >
                     Buka Rute
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
             </div>

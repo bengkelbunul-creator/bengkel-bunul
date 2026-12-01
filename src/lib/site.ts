@@ -1,5 +1,77 @@
 const DEFAULT_SITE_URL = "https://bengkelbunul.co.id";
+const CANONICAL_HOST = "bengkelbunul.co.id";
 const DEFAULT_GMAPS_PLACE_URL = "https://maps.app.goo.gl/QLF9aaYVhBQ5PJUR6";
+
+export interface SiteEnv {
+  NODE_ENV?: string;
+  VERCEL_ENV?: string;
+  VERCEL_PROJECT_PRODUCTION_URL?: string;
+  NEXT_PUBLIC_SITE_URL?: string;
+}
+
+/**
+ * Allows search engine indexing only on canonical production deployments.
+ */
+export function isIndexingAllowed(env: SiteEnv = process.env): boolean {
+  const isProdEnv = env.VERCEL_ENV
+    ? env.VERCEL_ENV === "production"
+    : env.NODE_ENV === "production";
+  if (!isProdEnv) return false;
+
+  const siteUrl = env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!siteUrl) return false;
+
+  try {
+    const parsed = new URL(siteUrl);
+    if (
+      parsed.protocol !== "https:" ||
+      parsed.host !== CANONICAL_HOST ||
+      parsed.pathname !== "/"
+    ) {
+      return false;
+    }
+  } catch {
+    return false;
+  }
+
+  const vercelProdUrl = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProdUrl && vercelProdUrl !== CANONICAL_HOST) {
+    return false;
+  }
+
+  return true;
+}
+
+export interface RobotsConfig {
+  rules: {
+    userAgent: string;
+    allow?: string;
+    disallow?: string;
+  };
+  sitemap?: string;
+}
+
+/**
+ * Generates robots.txt directives, blocking crawlers outside canonical production.
+ */
+export function getRobotsConfig(env: SiteEnv = process.env): RobotsConfig {
+  if (!isIndexingAllowed(env)) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
+
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: `${DEFAULT_SITE_URL}/sitemap.xml`,
+  };
+}
 
 function resolveEnvUrl(
   raw: string | undefined,

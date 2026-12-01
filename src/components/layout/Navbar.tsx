@@ -9,6 +9,7 @@ import { Menu, X, ArrowRight, MessageSquare, Phone } from "lucide-react";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { smoothScrollTo } from "@/lib/scroll";
 import { BUSINESS_INFO } from "@/lib/site";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 
 const emptySubscribe = () => () => {};
 
@@ -256,13 +257,15 @@ export function Navbar() {
                       <span>Reservasi Jadwal Servis</span>
                     </button>
 
-                    <a
+                    <TrackedLink
                       href={BUSINESS_INFO.phoneHref}
+                      eventName="phone_click"
+                      eventLocation="navbar_mobile"
                       className="w-full flex items-center justify-center gap-2 bg-surface-container text-on-surface font-label text-sm font-semibold py-3 px-4 rounded-xl border border-border-light hover:border-whatsapp-green transition-colors"
                     >
                       <Phone className="w-4 h-4 text-whatsapp-green" />
                       <span>Telepon: {BUSINESS_INFO.phoneDisplay}</span>
-                    </a>
+                    </TrackedLink>
 
                     <p className="text-center text-[11px] text-outline font-body pt-1">
                       Buka Setiap Hari: 08:00 - 17:00 WIB

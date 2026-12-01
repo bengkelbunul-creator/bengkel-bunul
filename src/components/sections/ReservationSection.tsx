@@ -23,6 +23,7 @@ import {
   type ReservationFormData,
 } from "@/lib/validations";
 import { generateWhatsAppURL } from "@/lib/whatsapp";
+import { trackConversionEvent } from "@/lib/analytics";
 import { BUSINESS_INFO } from "@/lib/site";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
@@ -95,6 +96,11 @@ export function ReservationSection() {
 
   const onSubmit = (data: ReservationFormData) => {
     setIsSubmitting(true);
+    trackConversionEvent({
+      name: "reservation_submit",
+      serviceCategory: data.layanan,
+      timeSlot: data.waktu,
+    });
 
     const targetUrl = generateWhatsAppURL(data);
 

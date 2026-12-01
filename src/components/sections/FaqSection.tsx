@@ -1,6 +1,7 @@
 import { ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
 import faqData from "@/data/faq.json";
 import { SectionLink } from "@/components/ui/SectionLink";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { BUSINESS_INFO } from "@/lib/site";
 
 interface FaqItem {
@@ -63,15 +64,17 @@ export function FaqSection() {
           >
             Lanjut ke Formulir Reservasi
           </SectionLink>
-          <a
+          <TrackedLink
             href={BUSINESS_INFO.whatsappUrl}
+            eventName="whatsapp_click"
+            eventLocation="faq"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-surface-container text-primary border border-border-medium font-label text-xs sm:text-sm font-bold transition-colors"
           >
             <MessageSquare className="w-4 h-4 text-whatsapp-green shrink-0" aria-hidden="true" />
             <span>Tanya Admin ({BUSINESS_INFO.phoneDisplay})</span>
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </section>

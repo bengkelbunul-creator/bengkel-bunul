@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { SectionLink } from "@/components/ui/SectionLink";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import {
   BUSINESS_INFO,
   OFFICIAL_SOCIAL_LINKS,
@@ -88,12 +89,14 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-whatsapp-green shrink-0" aria-hidden="true" />
-                <a
+                <TrackedLink
                   href={BUSINESS_INFO.phoneHref}
+                  eventName="phone_click"
+                  eventLocation="footer"
                   className="text-white font-semibold hover:text-tertiary-accent transition-colors"
                 >
                   {BUSINESS_INFO.phoneDisplay}
-                </a>
+                </TrackedLink>
               </div>
             </address>
 
@@ -208,15 +211,17 @@ export function Footer() {
             <h4 className="font-label text-xs uppercase tracking-wider text-surface-container-high mb-2 font-bold">
               Hubungi WhatsApp Resmi ({BUSINESS_INFO.phoneDisplay})
             </h4>
-            <a
+            <TrackedLink
               href={BUSINESS_INFO.whatsappUrl}
+              eventName="whatsapp_click"
+              eventLocation="footer"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 w-full min-h-[44px] justify-center bg-whatsapp-green hover:bg-[#1ebd58] text-white font-label text-xs font-bold py-3 px-4 rounded-lg shadow-sm transition-all hover:scale-[1.01]"
             >
               <Phone className="w-4 h-4" />
               <span>Chat Admin Bengkel</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
 

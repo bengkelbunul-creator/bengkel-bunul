@@ -12,6 +12,7 @@ import {
 import { useReducedMotion } from "framer-motion";
 import testimonialsData from "@/data/testimonials.json";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { getGoogleMapsPlaceUrl } from "@/lib/site";
 
 const GOOGLE_MAPS_REVIEWS_URL = getGoogleMapsPlaceUrl();
@@ -357,8 +358,10 @@ export function TestimonialsSection() {
             })}
           </nav>
 
-          <a
+          <TrackedLink
             href={GOOGLE_MAPS_REVIEWS_URL}
+            eventName="maps_click"
+            eventLocation="testimonials"
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] px-2 inline-flex items-center gap-1.5 font-label text-xs sm:text-sm font-bold text-primary hover:text-primary-container transition-colors group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
@@ -368,7 +371,7 @@ export function TestimonialsSection() {
               className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </section>

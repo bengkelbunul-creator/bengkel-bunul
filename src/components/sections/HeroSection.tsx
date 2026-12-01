@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
 import { BUSINESS_INFO } from "@/lib/site";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 
 interface WorkshopStatus {
   isOpen: boolean;
@@ -41,7 +42,8 @@ function getWorkshopStatusWIB(date: Date): WorkshopStatus {
   const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
   const totalMinutes = hour * 60 + minute;
 
-  const isOpen = totalMinutes >= OPEN_HOUR * 60 && totalMinutes < CLOSE_HOUR * 60;
+  const isOpen =
+    totalMinutes >= OPEN_HOUR * 60 && totalMinutes < CLOSE_HOUR * 60;
 
   if (isOpen) {
     return {
@@ -62,7 +64,9 @@ function getWorkshopStatusWIB(date: Date): WorkshopStatus {
 }
 
 export function HeroSection() {
-  const [heroImgSrc, setHeroImgSrc] = useState("/images/hero/hero-workshop.webp");
+  const [heroImgSrc, setHeroImgSrc] = useState(
+    "/images/hero/hero-workshop.webp",
+  );
   const [hasError, setHasError] = useState(false);
   const [status, setStatus] = useState<WorkshopStatus | null>(null);
 
@@ -128,7 +132,10 @@ export function HeroSection() {
             <div className="space-y-2.5 sm:space-y-3.5">
               <h1 className="font-headline text-[26px] sm:text-4xl md:text-[42px] lg:text-[48px] font-extrabold text-on-surface tracking-tight leading-[1.15] text-balance">
                 Servis &amp; Reparasi Mobil Malang{" "}
-                <span className="text-outline-variant font-bold" aria-hidden="true">
+                <span
+                  className="text-outline-variant font-bold"
+                  aria-hidden="true"
+                >
                   |
                 </span>{" "}
                 <span className="text-primary-container font-extrabold sm:inline">
@@ -170,8 +177,10 @@ export function HeroSection() {
                 />
               </Link>
 
-              <a
+              <TrackedLink
                 href={BUSINESS_INFO.phoneHref}
+                eventName="phone_click"
+                eventLocation="hero"
                 aria-label={`Telepon ${BUSINESS_INFO.legalName} di ${BUSINESS_INFO.phoneDisplay}`}
                 className="col-span-1 sm:w-auto min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-surface-container text-on-surface font-label text-xs sm:text-sm font-semibold transition-colors border border-border-medium sm:border-border-light hover:border-whatsapp-green whitespace-nowrap"
               >
@@ -180,7 +189,7 @@ export function HeroSection() {
                   aria-hidden="true"
                 />
                 <span>{BUSINESS_INFO.phoneDisplay}</span>
-              </a>
+              </TrackedLink>
             </div>
 
             {/* Trust Highlights */}
@@ -190,7 +199,7 @@ export function HeroSection() {
                   className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-status-success shrink-0"
                   aria-hidden="true"
                 />
-                <span>8 Teknisi Bersertifikasi</span>
+                <span>13 Teknisi Bersertifikasi</span>
               </li>
               <li className="text-outline hidden sm:inline" aria-hidden="true">
                 •
@@ -225,10 +234,11 @@ export function HeroSection() {
                 loading="eager"
                 fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 44vw"
-                className={`object-cover object-[35%_center] transition-transform duration-500 ease-industrial group-hover:scale-105 ${hasError
+                className={`object-cover object-[35%_center] transition-transform duration-500 ease-industrial group-hover:scale-105 ${
+                  hasError
                     ? "p-8 object-contain bg-surface-container-high opacity-85"
                     : ""
-                  }`}
+                }`}
                 onError={() => {
                   setHasError(true);
                   setHeroImgSrc("/images/logo-bengkel-bunul.png");
@@ -252,7 +262,10 @@ export function HeroSection() {
 
                 {status === null ? (
                   <div className="inline-flex items-center gap-1.5 font-label text-[11px] sm:text-xs font-bold bg-surface-container text-on-surface-variant px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0">
-                    <Clock className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
+                    <Clock
+                      className="w-3.5 h-3.5 text-primary shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>Setiap Hari • 08:00 - 17:00 WIB</span>
                   </div>
                 ) : status.isOpen ? (
@@ -273,7 +286,10 @@ export function HeroSection() {
                     className="inline-flex items-center gap-1.5 sm:gap-2 font-label text-[11px] sm:text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0"
                     aria-live="polite"
                   >
-                    <Clock className="w-3.5 h-3.5 text-on-tertiary-container shrink-0" aria-hidden="true" />
+                    <Clock
+                      className="w-3.5 h-3.5 text-on-tertiary-container shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>
                       {status.label} • {status.schedule}
                     </span>
