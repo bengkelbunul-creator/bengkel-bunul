@@ -1,0 +1,27 @@
+[
+  {
+    "id": "merek-mobil",
+    "question": "Merek dan jenis mobil apa saja yang ditangani di Bengkel Mobil Bunul?",
+    "answer": "Kami melayani mobil penumpang harian berbagai merek di Indonesia (Toyota, Daihatsu, Honda, Suzuki, Mitsubishi, Nissan, dan merek umum lainnya) baik mesin bensin maupun diesel untuk kebutuhan servis berkala, tune up, AC, kaki-kaki, rem, transmisi, hingga body repair."
+  },
+  {
+    "id": "estimasi-biaya",
+    "question": "Bagaimana mekanisme estimasi biaya sebelum pengerjaan dimulai?",
+    "answer": "Setiap kendaraan diperiksa terlebih dahulu melalui inspeksi mekanik dan scanner diagnostik OBD-2. Rincian estimasi biaya suku cadang dan jasa disampaikan secara tertulis di awal dan disepakati bersama sebelum baut pertama dibuka."
+  },
+  {
+    "id": "garansi-servis",
+    "question": "Apa syarat dan cakupan Garansi Servis 1.000 KM / 30 Hari?",
+    "answer": "Garansi 1.000 KM atau 30 hari (mana yang tercapai lebih dulu) mencakup pengerjaan jasa dan suku cadang resmi yang dipasang oleh Bengkel Mobil Bunul. Garansi tidak berlaku apabila terdapat modifikasi di luar bengkel, kecelakaan, atau pemakaian kendaraan di luar ketentuan wajar."
+  },
+  {
+    "id": "antar-jemput",
+    "question": "Apakah tersedia layanan antar-jemput kendaraan di Kota Malang?",
+    "answer": "Ya, tersedia layanan antar-jemput kendaraan untuk area Kota Malang sesuai konfirmasi jadwal antrean dan ketentuan pengerjaan saat Anda melakukan reservasi melalui WhatsApp Admin resmi."
+  },
+  {
+    "id": "jam-operasional",
+    "question": "Apakah Bengkel Mobil Bunul buka di hari Minggu dan perlu reservasi?",
+    "answer": "Bengkel Mobil Bunul buka setiap hari (Senin hingga Minggu) pukul 08:00 - 17:00 WIB. Anda dapat langsung datang ke workshop atau melakukan reservasi jadwal terlebih dahulu agar mendapatkan antrean prioritas dan kesiapan teknisi."
+  }
+]

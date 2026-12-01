@@ -23,6 +23,7 @@ import {
   type ReservationFormData,
 } from "@/lib/validations";
 import { generateWhatsAppURL } from "@/lib/whatsapp";
+import { BUSINESS_INFO } from "@/lib/site";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 const SERVICE_OPTIONS = [
@@ -411,10 +412,11 @@ export function ReservationSection() {
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-1.5 mt-3 text-xs text-outline text-center">
-                <Lock className="w-3.5 h-3.5 text-status-success shrink-0" />
+              <div className="flex items-start justify-center gap-1.5 mt-3 text-xs text-on-surface-variant text-center max-w-xl mx-auto leading-relaxed">
+                <Lock className="w-3.5 h-3.5 text-status-success shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  Data reservasi otomatis di-generate menjadi pesan WhatsApp resmi ke Admin Bengkel Bunul.
+                  Privasi terjaga: data formulir hanya dipakai untuk membuat pesan reservasi ke WhatsApp Admin resmi{" "}
+                  {BUSINESS_INFO.legalName} ({BUSINESS_INFO.phoneDisplay}) dan tidak disimpan di basis data eksternal maupun dibagikan ke pihak ketiga.
                 </span>
               </div>
             </div>

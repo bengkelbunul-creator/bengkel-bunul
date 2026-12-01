@@ -14,6 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
+import { BUSINESS_INFO } from "@/lib/site";
 
 interface WorkshopStatus {
   isOpen: boolean;
@@ -125,16 +126,20 @@ export function HeroSection() {
 
             {/* Headline & Compact Scannable Subtitle */}
             <div className="space-y-2.5 sm:space-y-3.5">
-              <h1 className="font-headline text-[26px] sm:text-4xl md:text-[44px] lg:text-[52px] font-extrabold text-on-surface tracking-tight leading-[1.15] text-balance">
-                Perbaikan dan Perawatan Mobil{" "}
+              <h1 className="font-headline text-[26px] sm:text-4xl md:text-[42px] lg:text-[48px] font-extrabold text-on-surface tracking-tight leading-[1.15] text-balance">
+                Servis &amp; Reparasi Mobil Malang{" "}
+                <span className="text-outline-variant font-bold" aria-hidden="true">
+                  |
+                </span>{" "}
                 <span className="text-primary-container font-extrabold sm:inline">
-                  Standar Presisi Pabrikan
+                  {BUSINESS_INFO.legalName}
                 </span>
               </h1>
 
               <p className="font-body text-sm sm:text-base lg:text-[17px] text-on-surface-variant max-w-xl leading-relaxed text-pretty">
-                Mekanik tersertifikasi dan scanner diagnostik OBD-2 untuk mesin,
-                transmisi, hingga kaki-kaki. Estimasi biaya tertulis di awal
+                Perbaikan dan perawatan mobil standar presisi pabrikan oleh
+                mekanik tersertifikasi dengan scanner diagnostik OBD-2 di{" "}
+                {BUSINESS_INFO.legalName}. Estimasi biaya tertulis di awal
                 sebelum baut pertama dibuka.
               </p>
             </div>
@@ -166,16 +171,15 @@ export function HeroSection() {
               </Link>
 
               <a
-                href="tel:085100207777"
-                aria-label="Telepon Bengkel Mobil Bunul di 0851-0020-7777"
+                href={BUSINESS_INFO.phoneHref}
+                aria-label={`Telepon ${BUSINESS_INFO.legalName} di ${BUSINESS_INFO.phoneDisplay}`}
                 className="col-span-1 sm:w-auto min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-surface-container text-on-surface font-label text-xs sm:text-sm font-semibold transition-colors border border-border-medium sm:border-border-light hover:border-whatsapp-green whitespace-nowrap"
               >
                 <Phone
                   className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-whatsapp-green shrink-0"
                   aria-hidden="true"
                 />
-                <span className="sm:hidden">0851-0020-7777</span>
-                <span className="hidden sm:inline">(0851) 0020-7777</span>
+                <span>{BUSINESS_INFO.phoneDisplay}</span>
               </a>
             </div>
 

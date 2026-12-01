@@ -12,9 +12,9 @@ import {
 import { useReducedMotion } from "framer-motion";
 import testimonialsData from "@/data/testimonials.json";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { getGoogleMapsPlaceUrl } from "@/lib/site";
 
-const GOOGLE_MAPS_REVIEWS_URL =
-  "https://maps.google.com/?q=Bengkel+Mobil+Bunul+Malang";
+const GOOGLE_MAPS_REVIEWS_URL = getGoogleMapsPlaceUrl();
 
 export function TestimonialsSection() {
   const trackRef = useRef<HTMLDivElement>(null);

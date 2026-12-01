@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight, MessageSquare, Phone } from "lucide-react";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { smoothScrollTo } from "@/lib/scroll";
+import { BUSINESS_INFO } from "@/lib/site";
 
 const emptySubscribe = () => () => {};
 
@@ -20,7 +21,7 @@ const NAV_ITEMS = [
   { id: "lokasi", label: "Lokasi" },
 ];
 
-const SCROLL_SPY_IDS = [...NAV_ITEMS.map((item) => item.id), "reservasi"];
+const SCROLL_SPY_IDS = [...NAV_ITEMS.map((item) => item.id), "faq", "reservasi"];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -99,7 +100,6 @@ export function Navbar() {
                 fill
                 sizes="(max-width: 640px) 32px, 36px"
                 className="object-contain transition-transform duration-200 group-hover:scale-105"
-                priority
               />
             </div>
             <div className="flex flex-col">
@@ -257,11 +257,11 @@ export function Navbar() {
                     </button>
 
                     <a
-                      href="tel:085100207777"
+                      href={BUSINESS_INFO.phoneHref}
                       className="w-full flex items-center justify-center gap-2 bg-surface-container text-on-surface font-label text-sm font-semibold py-3 px-4 rounded-xl border border-border-light hover:border-whatsapp-green transition-colors"
                     >
                       <Phone className="w-4 h-4 text-whatsapp-green" />
-                      <span>Telepon: (0851) 0020-7777</span>
+                      <span>Telepon: {BUSINESS_INFO.phoneDisplay}</span>
                     </a>
 
                     <p className="text-center text-[11px] text-outline font-body pt-1">

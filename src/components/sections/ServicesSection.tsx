@@ -26,6 +26,7 @@ import { useReducedMotion } from "framer-motion";
 import servicesData from "@/data/services.json";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { smoothScrollTo } from "@/lib/scroll";
+import { BUSINESS_INFO } from "@/lib/site";
 
 function subscribeCardsPerPage(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -327,7 +328,10 @@ export function ServicesSection() {
                 <div className="relative w-full h-48 sm:h-52">
                   {/* Inner container with overflow-hidden for image zoom */}
                   <div className="relative w-full h-full overflow-hidden rounded-t-xl bg-surface-container">
-                    <ServiceCardImage src={service.image} alt={service.title} />
+                    <ServiceCardImage
+                      src={service.image}
+                      alt={`Layanan ${service.title} di ${BUSINESS_INFO.legalName} Malang`}
+                    />
                     {/* 3px Solid Line Accent */}
                     <div className="absolute bottom-0 inset-x-0 h-1 bg-[#1d1583] z-10" />
                   </div>

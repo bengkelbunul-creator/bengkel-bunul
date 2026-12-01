@@ -68,7 +68,6 @@ function IframePlayer({
           alt={video.title}
           fill
           loading="lazy"
-          fetchPriority="low"
           sizes="(max-width: 640px) 78vw, 280px"
           className="object-cover opacity-35"
           onError={onImgError}
@@ -154,7 +153,6 @@ function VideoPortfolioCard({
               alt={video.title}
               fill
               loading="lazy"
-              fetchPriority="low"
               sizes="(max-width: 640px) 78vw, 280px"
               className="object-cover group-hover:scale-105 transition-transform duration-300 ease-industrial"
               onError={() => setImgSrc(FALLBACK_POSTER)}

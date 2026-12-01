@@ -21,7 +21,7 @@ export function StaggerContainer({
   }
 
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     show: {
       opacity: 1,
       transition: {
@@ -44,7 +44,7 @@ export function StaggerContainer({
 }
 
 export const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 12 },
   show: {
     opacity: 1,
     y: 0,

@@ -13,9 +13,11 @@ import {
   Compass,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { BUSINESS_INFO, getGoogleMapsPlaceUrl } from "@/lib/site";
 
 export function LocationSection() {
   const [mapInteractive, setMapInteractive] = useState(false);
+  const googleMapsPlaceUrl = getGoogleMapsPlaceUrl();
 
   const mapsUrl =
     process.env.NEXT_PUBLIC_GMAPS_EMBED_URL ||
@@ -54,8 +56,7 @@ export function LocationSection() {
                     Alamat Bengkel
                   </div>
                   <p className="font-body text-xs sm:text-sm text-surface-container-high mt-0.5 leading-relaxed">
-                    Jl. Warinoi III, Bunulrejo, Kec. Blimbing, Kota Malang, Jawa
-                    Timur 65126
+                    {BUSINESS_INFO.fullAddress}
                   </p>
                 </div>
               </div>
@@ -67,7 +68,7 @@ export function LocationSection() {
                     Jam Kerja Mekanik
                   </div>
                   <p className="font-body text-xs sm:text-sm text-surface-container-high mt-0.5">
-                    Setiap Hari: 08:00 - 17:00 WIB
+                    {BUSINESS_INFO.openingHoursLabel}
                   </p>
                 </div>
               </div>
@@ -79,7 +80,13 @@ export function LocationSection() {
                     Hotline Servis / WhatsApp
                   </div>
                   <p className="font-body text-xs sm:text-sm text-surface-container-high mt-0.5">
-                    (0851) 0020-7777 (Layanan Konsultasi Cepat & Booking)
+                    <a
+                      href={BUSINESS_INFO.phoneHref}
+                      className="text-white font-semibold underline decoration-white/40 underline-offset-2 hover:text-accent-amber-deep transition-colors"
+                    >
+                      {BUSINESS_INFO.phoneDisplay}
+                    </a>{" "}
+                    (Layanan Konsultasi Cepat &amp; Booking)
                   </p>
                 </div>
               </div>
@@ -119,7 +126,7 @@ export function LocationSection() {
             {/* Action Direct Directions */}
             <div className="pt-2">
               <a
-                href="https://maps.google.com/?q=Bengkel+Mobil+Bunul+Malang"
+                href={googleMapsPlaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent-amber-deep hover:bg-tertiary-container text-white font-label text-sm font-bold transition-all ease-industrial shadow-[0_4px_12px_rgba(249,150,50,0.35)] group"
@@ -185,7 +192,7 @@ export function LocationSection() {
                     </div>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Bengkel+Mobil+Bunul+Malang"
+                    href={googleMapsPlaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-white text-xs font-label font-bold transition-colors"

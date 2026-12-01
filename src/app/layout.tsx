@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, Public_Sans } from "next/font/google";
-import { getSiteUrl } from "@/lib/site";
+import {
+  BUSINESS_INFO,
+  getGoogleMapsPlaceUrl,
+  getSiteUrl,
+  OFFICIAL_SOCIAL_LINKS,
+} from "@/lib/site";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -25,11 +30,11 @@ const publicSans = Public_Sans({
 });
 
 const siteUrl = getSiteUrl();
+const googleMapsPlaceUrl = getGoogleMapsPlaceUrl();
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
-const siteTitle =
-  "Bengkel Mobil Bunul: Spesialis Servis & Reparasi Mobil Terpercaya";
+const siteTitle = "Servis & Reparasi Mobil Malang | Bengkel Mobil Bunul";
 const siteDescription =
   "Bengkel mobil terpercaya di Kota Malang dengan mekanik tersertifikasi, scanner OBD-2, dan garansi 1.000 KM / 30 Hari. Reservasi cepat via WhatsApp.";
 
@@ -37,17 +42,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
-  keywords: [
-    "bengkel mobil malang",
-    "bengkel mobil bunul",
-    "servis mobil malang",
-    "tune up mobil malang",
-    "overhaul mesin malang",
-    "bengkel spesialis ac mobil",
-    "spooring balancing malang",
-    "bengkel mobil bunulrejo",
-  ],
-  authors: [{ name: "Bengkel Mobil Bunul" }],
+  authors: [{ name: BUSINESS_INFO.legalName }],
   alternates: {
     canonical: "/",
   },
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: "Bengkel Mobil Bunul",
+    siteName: BUSINESS_INFO.legalName,
     locale: "id_ID",
     type: "website",
   },
@@ -74,31 +69,41 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
-  name: "Bengkel Mobil Bunul",
+  "@id": `${siteUrl}/#autorepair`,
+  name: BUSINESS_INFO.legalName,
   description:
     "Bengkel spesialis perbaikan dan servis mobil di Kota Malang dengan mekanik tersertifikasi, scanner OBD-2, dan garansi 1.000 KM / 30 Hari.",
   image: `${siteUrl}/images/hero/hero-workshop.webp`,
   logo: `${siteUrl}/images/logo-bengkel-bunul.png`,
-  telephone: "+6285100207777",
+  telephone: BUSINESS_INFO.phoneE164,
   url: siteUrl,
+  hasMap: googleMapsPlaceUrl,
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Kota Malang",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Malang Raya",
+    },
+  ],
   sameAs: [
-    "https://maps.google.com/?q=Bengkel+Mobil+Bunul+Malang",
-    "https://www.tiktok.com/@bengkelmobilbunul",
-    "https://www.instagram.com/bengkelmobilbunul",
-    "https://www.youtube.com/@bengkelbunul",
+    googleMapsPlaceUrl,
+    ...OFFICIAL_SOCIAL_LINKS.map((social) => social.url),
   ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jl. Warinoi III, Bunulrejo",
-    addressLocality: "Kec. Blimbing, Kota Malang",
-    addressRegion: "Jawa Timur",
-    postalCode: "65126",
-    addressCountry: "ID",
+    streetAddress: BUSINESS_INFO.streetAddress,
+    addressLocality: BUSINESS_INFO.addressLocality,
+    addressRegion: BUSINESS_INFO.addressRegion,
+    postalCode: BUSINESS_INFO.postalCode,
+    addressCountry: BUSINESS_INFO.addressCountry,
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: -7.9623831,
-    longitude: 112.6372074,
+    latitude: BUSINESS_INFO.coordinates.latitude,
+    longitude: BUSINESS_INFO.coordinates.longitude,
   },
   openingHoursSpecification: [
     {
@@ -117,12 +122,6 @@ const jsonLd = {
     },
   ],
   priceRange: "$$",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "565",
-    bestRating: "5",
-  },
 };
 
 export default function RootLayout({
