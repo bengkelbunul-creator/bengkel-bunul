@@ -16,3 +16,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Centralized business info, indexing policy, and GA4 events → check `src/lib/site.ts` and `src/lib/analytics.ts`.
 - Judgement-call conventions for code review → read `CODING_STANDARDS.md`.
 - Netlify / GA4 / `.co.id` launch checklist and known gotchas → read `docs/deployment-runbook.md`.
+- Current release status, Phase 1 next steps, and Phase 2+ roadmap → read `docs/roadmap.md`.
