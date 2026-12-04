@@ -4,38 +4,42 @@ const DEFAULT_GMAPS_PLACE_URL = "https://maps.app.goo.gl/QLF9aaYVhBQ5PJUR6";
 
 export interface SiteEnv {
   NODE_ENV?: string;
-  VERCEL_ENV?: string;
-  VERCEL_PROJECT_PRODUCTION_URL?: string;
+  CONTEXT?: string;
+  URL?: string;
+  DEPLOY_PRIME_URL?: string;
   NEXT_PUBLIC_SITE_URL?: string;
 }
 
-/**
- * Allows search engine indexing only on canonical production deployments.
- */
-export function isIndexingAllowed(env: SiteEnv = process.env): boolean {
-  const isProdEnv = env.VERCEL_ENV
-    ? env.VERCEL_ENV === "production"
-    : env.NODE_ENV === "production";
-  if (!isProdEnv) return false;
-
-  const siteUrl = env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!siteUrl) return false;
+function isCanonicalRootUrl(raw: string | undefined): boolean {
+  const trimmed = raw?.trim();
+  if (!trimmed) return false;
 
   try {
-    const parsed = new URL(siteUrl);
-    if (
-      parsed.protocol !== "https:" ||
-      parsed.host !== CANONICAL_HOST ||
-      parsed.pathname !== "/"
-    ) {
-      return false;
-    }
+    const parsed = new URL(trimmed);
+    return (
+      parsed.protocol === "https:" &&
+      parsed.host === CANONICAL_HOST &&
+      parsed.pathname === "/"
+    );
   } catch {
     return false;
   }
+}
 
-  const vercelProdUrl = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProdUrl && vercelProdUrl !== CANONICAL_HOST) {
+/**
+ * Allows search engine indexing only on canonical Netlify production deployments.
+ */
+export function isIndexingAllowed(env: SiteEnv = process.env): boolean {
+  const isProdEnv = env.CONTEXT
+    ? env.CONTEXT === "production"
+    : env.NODE_ENV === "production";
+  if (!isProdEnv) return false;
+
+  if (!isCanonicalRootUrl(env.NEXT_PUBLIC_SITE_URL)) return false;
+
+  // On Netlify, URL and DEPLOY_PRIME_URL remain *.netlify.app until the custom domain is attached.
+  if (env.URL?.trim() && !isCanonicalRootUrl(env.URL)) return false;
+  if (env.DEPLOY_PRIME_URL?.trim() && !isCanonicalRootUrl(env.DEPLOY_PRIME_URL)) {
     return false;
   }
 

@@ -2,23 +2,44 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getRobotsConfig, isIndexingAllowed } from "../src/lib/site.ts";
 
-test("isIndexingAllowed returns false on Vercel preview even with canonical site URL", () => {
+test("isIndexingAllowed returns false on Netlify deploy-preview or branch-deploy", () => {
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "preview",
+      CONTEXT: "deploy-preview",
+      URL: "https://bengkelbunul.co.id",
+      NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
+    }),
+    false
+  );
+
+  assert.equal(
+    isIndexingAllowed({
+      NODE_ENV: "production",
+      CONTEXT: "branch-deploy",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
     }),
     false
   );
 });
 
-test("isIndexingAllowed returns false when Vercel production still uses vercel.app domain", () => {
+test("isIndexingAllowed returns false when Netlify production still uses netlify.app URL", () => {
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
-      VERCEL_PROJECT_PRODUCTION_URL: "web-bengkel-bunul.vercel.app",
+      CONTEXT: "production",
+      URL: "https://bengkel-bunul.netlify.app",
+      NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
+    }),
+    false
+  );
+
+  assert.equal(
+    isIndexingAllowed({
+      NODE_ENV: "production",
+      CONTEXT: "production",
+      URL: "https://bengkelbunul.co.id",
+      DEPLOY_PRIME_URL: "https://main--bengkel-bunul.netlify.app",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
     }),
     false
@@ -29,8 +50,8 @@ test("isIndexingAllowed returns false when NEXT_PUBLIC_SITE_URL is unset or non-
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
-      VERCEL_PROJECT_PRODUCTION_URL: "bengkelbunul.co.id",
+      CONTEXT: "production",
+      URL: "https://bengkelbunul.co.id",
     }),
     false
   );
@@ -38,8 +59,8 @@ test("isIndexingAllowed returns false when NEXT_PUBLIC_SITE_URL is unset or non-
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
-      NEXT_PUBLIC_SITE_URL: "https://web-bengkel-bunul.vercel.app",
+      CONTEXT: "production",
+      NEXT_PUBLIC_SITE_URL: "https://bengkel-bunul.netlify.app",
     }),
     false
   );
@@ -47,19 +68,20 @@ test("isIndexingAllowed returns false when NEXT_PUBLIC_SITE_URL is unset or non-
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
+      CONTEXT: "production",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id/staging",
     }),
     false
   );
 });
 
-test("isIndexingAllowed returns true only on canonical production", () => {
+test("isIndexingAllowed returns true only on canonical Netlify production", () => {
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
-      VERCEL_PROJECT_PRODUCTION_URL: "bengkelbunul.co.id",
+      CONTEXT: "production",
+      URL: "https://bengkelbunul.co.id",
+      DEPLOY_PRIME_URL: "https://bengkelbunul.co.id",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id/",
     }),
     true
@@ -70,8 +92,8 @@ test("getRobotsConfig disallows crawling when indexing is blocked and omits site
   assert.deepEqual(
     getRobotsConfig({
       NODE_ENV: "production",
-      VERCEL_ENV: "preview",
-      NEXT_PUBLIC_SITE_URL: "https://web-bengkel-bunul.vercel.app",
+      CONTEXT: "deploy-preview",
+      NEXT_PUBLIC_SITE_URL: "https://bengkel-bunul.netlify.app",
     }),
     {
       rules: {
@@ -86,8 +108,8 @@ test("getRobotsConfig allows crawling and exposes canonical sitemap on productio
   assert.deepEqual(
     getRobotsConfig({
       NODE_ENV: "production",
-      VERCEL_ENV: "production",
-      VERCEL_PROJECT_PRODUCTION_URL: "bengkelbunul.co.id",
+      CONTEXT: "production",
+      URL: "https://bengkelbunul.co.id",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
     }),
     {

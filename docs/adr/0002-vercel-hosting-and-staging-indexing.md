@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0003
 ---
 
 # Vercel Hosting, Pre-Domain Staging Guard, and Launch Telemetry

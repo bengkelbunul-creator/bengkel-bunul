@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
         has: [
           {
             type: "host",
-            value: ".+\\.vercel\\.app",
+            value: ".+\\.netlify\\.app",
           },
         ],
         headers: [
