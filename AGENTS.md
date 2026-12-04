@@ -7,3 +7,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Navigation Pointers
+
+- Domain terminology (naming, avoided terms) → read `GLOSSARY.md`.
+- Architecture, SEO canonical rules (`.co.id`), and Netlify hosting policies → read `docs/adr/`.
+- Visual design tokens, typography, and section specs → read `DESIGN.md` before UI edits.
+- Centralized business info, indexing policy, and GA4 events → check `src/lib/site.ts` and `src/lib/analytics.ts`.
+- Judgement-call conventions for code review → read `CODING_STANDARDS.md`.
+- Netlify / GA4 / `.co.id` launch checklist and known gotchas → read `docs/deployment-runbook.md`.
