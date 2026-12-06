@@ -1,8 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   Calendar,
   CheckCircle2,
@@ -12,8 +7,9 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
-import { smoothScrollTo } from "@/lib/scroll";
 import { BUSINESS_INFO } from "@/lib/site";
+import { FallbackImage } from "@/components/ui/FallbackImage";
+import { SectionLink } from "@/components/ui/SectionLink";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 
 function WhatsAppGlyph({ className }: { className?: string }) {
@@ -53,36 +49,20 @@ const VALUE_PILLARS = [
 ] as const;
 
 export function HeroSection() {
-  const [heroImgSrc, setHeroImgSrc] = useState(
-    "/images/hero/hero-workshop.webp"
-  );
-  const [hasError, setHasError] = useState(false);
-
   return (
     <section id="hero" className="relative w-full bg-surface">
       {/* Upper Diagonal Indigo Hero with Full-Bleed Mobile & Masked Desktop Photo */}
-      <div
-        className="bg-secondary hero-bg-gradient relative overflow-hidden pt-16"
-        style={{
-          background:
-            "linear-gradient(135deg, #1e1b4b 0%, #1d1583 55%, #353299 100%)",
-        }}
-      >
+      <div className="bg-secondary hero-bg-gradient relative overflow-hidden pt-16">
         <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[58%] overflow-hidden">
-          <Image
-            src={heroImgSrc}
+          <FallbackImage
+            src="/images/hero/hero-workshop.webp"
             alt={`Teknisi terlatih memeriksa kendaraan di workshop ${BUSINESS_INFO.legalName}`}
             fill
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 1023px) 100vw, 58vw"
-            className={`hero-image-mask h-full w-full object-cover object-[32%_40%] sm:object-[38%_42%] lg:object-center lg:opacity-95 ${
-              hasError ? "p-12 object-contain bg-secondary opacity-30" : ""
-            }`}
-            onError={() => {
-              setHasError(true);
-              setHeroImgSrc("/images/logo-bengkel-bunul.png");
-            }}
+            className="hero-image-mask h-full w-full object-cover object-[32%_40%] sm:object-[38%_42%] lg:object-center lg:opacity-95"
+            fallbackClassName="p-12 object-contain bg-secondary opacity-30"
           />
           <div
             aria-hidden="true"
@@ -132,9 +112,8 @@ export function HeroSection() {
 
             {/* Dual CTAs (stacked full-width on < sm, inline row on sm+) */}
             <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
-              <Link
+              <SectionLink
                 href="#reservasi"
-                onClick={(e) => smoothScrollTo("reservasi", e)}
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full bg-tertiary-accent hover:bg-tertiary-fixed-dim px-6 py-3.5 font-label text-sm sm:text-base font-bold text-secondary shadow-xl shadow-tertiary-accent/25 transition-[transform,background-color,box-shadow] duration-150 ease-industrial active:scale-[0.97] whitespace-nowrap group"
               >
                 <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -142,7 +121,7 @@ export function HeroSection() {
                 <span aria-hidden="true" className="arrow-nudge inline-block">
                   &rarr;
                 </span>
-              </Link>
+              </SectionLink>
 
               <TrackedLink
                 href={BUSINESS_INFO.phoneHref}
@@ -159,9 +138,8 @@ export function HeroSection() {
             </div>
 
             {/* Compact Google Rating & Warranty Telemetry Pill */}
-            <Link
+            <SectionLink
               href="#testimoni"
-              onClick={(e) => smoothScrollTo("testimoni", e)}
               className="mt-6 inline-flex flex-wrap items-center gap-2.5 sm:gap-3 rounded-xl border border-white/15 bg-secondary/70 px-3.5 sm:px-4 py-2 text-xs text-white/90 backdrop-blur-sm hover:border-tertiary-accent/60 transition-colors"
             >
               <span className="inline-flex items-center gap-1 font-headline font-extrabold text-white tabular-nums">
@@ -184,7 +162,7 @@ export function HeroSection() {
               <span className="basis-full sm:basis-auto">
                 Garansi 30 Hari / 1.000 KM
               </span>
-            </Link>
+            </SectionLink>
           </div>
         </div>
 

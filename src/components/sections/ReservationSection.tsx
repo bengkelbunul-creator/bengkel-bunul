@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import servicesData from "@/data/services.json";
 import { getNextWeekendWibYMD, getWibDateOffsetYMD } from "@/lib/date";
+import { subscribeServiceCategorySelect } from "@/lib/service-events";
 import { reservationSchema, type ReservationFormData } from "@/lib/validations";
 import { formatWhatsAppMessage, generateWhatsAppURL } from "@/lib/whatsapp";
 import { trackConversionEvent } from "@/lib/analytics";
@@ -59,6 +60,8 @@ export function ReservationSection() {
     useState<SubmittedReservation | null>(null);
   const [copied, setCopied] = useState(false);
   const initializedDateRef = useRef(false);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isMounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -113,24 +116,24 @@ export function ReservationSection() {
 
   // Listen to custom event from ServicesSection for auto-fill and highlight
   useEffect(() => {
-    const handleSelectCategory = (e: Event) => {
-      const customEvent = e as CustomEvent<{ category: string }>;
-      if (customEvent.detail?.category) {
-        setSubmittedReservation(null);
-        setValue("layanan", customEvent.detail.category, {
-          shouldValidate: true,
-        });
-        setHighlightService(true);
-        setTimeout(() => setHighlightService(false), 1200);
-      }
-    };
-
-    window.addEventListener("select-service-category", handleSelectCategory);
-    return () =>
-      window.removeEventListener(
-        "select-service-category",
-        handleSelectCategory
+    const unsubscribe = subscribeServiceCategorySelect((category) => {
+      setSubmittedReservation(null);
+      setValue("layanan", category, {
+        shouldValidate: true,
+      });
+      setHighlightService(true);
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+      highlightTimerRef.current = setTimeout(
+        () => setHighlightService(false),
+        1200
       );
+    });
+
+    return () => {
+      unsubscribe();
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
   }, [setValue]);
 
   const onSubmit = (data: ReservationFormData) => {
@@ -159,7 +162,8 @@ export function ReservationSection() {
     try {
       await navigator.clipboard.writeText(submittedReservation.message);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard API unavailable in restricted contexts
     }
@@ -235,7 +239,7 @@ export function ReservationSection() {
                 <div>
                   <h3 className="font-headline text-base sm:text-lg font-bold text-primary">
                     {submittedReservation.popupBlocked
-                      ? "Pesan Reservasi Siap — Silakan Buka WhatsApp Secara Manual"
+                      ? "Pesan Reservasi Siap: Silakan Buka WhatsApp Secara Manual"
                       : "Ringkasan Reservasi Siap Dikirim ke WhatsApp"}
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed">

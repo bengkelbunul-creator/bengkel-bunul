@@ -44,7 +44,6 @@ export function getWibDateOffsetYMD(
 }
 
 /**
- * Returns the upcoming Saturday (or Sunday if tomorrow is Sunday, or next Saturday if today is Friday/Saturday? Wait: H+1..H+30!).
  * Finds the nearest weekend day (Saturday or Sunday) that is at least H+1 in WIB.
  */
 export function getNextWeekendWibYMD(now: Date = new Date()): string {

@@ -43,6 +43,7 @@ export function Navbar() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const skipRestoreFocusRef = useRef(false);
+  const navScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isMounted = useSyncExternalStore(
     emptySubscribe,
@@ -62,7 +63,10 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      if (navScrollTimerRef.current) clearTimeout(navScrollTimerRef.current);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   // Manage Escape key, focus trap, background inertness, and focus restoration when drawer is open
@@ -123,7 +127,8 @@ export function Navbar() {
   const handleNavClick = (id: string) => {
     skipRestoreFocusRef.current = true;
     setMobileMenuOpen(false);
-    setTimeout(() => {
+    if (navScrollTimerRef.current) clearTimeout(navScrollTimerRef.current);
+    navScrollTimerRef.current = setTimeout(() => {
       smoothScrollTo(id);
     }, 100);
   };

@@ -11,6 +11,7 @@ import {
   Crosshair,
   Disc,
   Hammer,
+  type LucideIcon,
   Thermometer,
   Wind,
   Wrench,
@@ -20,6 +21,7 @@ import servicesData from "@/data/services.json";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { FallbackImage } from "@/components/ui/FallbackImage";
 import { smoothScrollTo } from "@/lib/scroll";
+import { dispatchServiceCategorySelect } from "@/lib/service-events";
 import { BUSINESS_INFO } from "@/lib/site";
 
 interface ServiceItem {
@@ -34,31 +36,22 @@ interface ServiceItem {
 
 const SERVICES = servicesData as ServiceItem[];
 
+const SERVICE_ICON_MAP: Record<string, LucideIcon> = {
+  BatteryCharging,
+  Zap,
+  Disc,
+  Wrench,
+  Wind,
+  Crosshair,
+  Cog,
+  Thermometer,
+  ClipboardCheck,
+  Hammer,
+};
+
 function getServiceIcon(iconName: string, className = "w-5 h-5") {
-  switch (iconName) {
-    case "BatteryCharging":
-      return <BatteryCharging className={className} aria-hidden="true" />;
-    case "Zap":
-      return <Zap className={className} aria-hidden="true" />;
-    case "Disc":
-      return <Disc className={className} aria-hidden="true" />;
-    case "Wrench":
-      return <Wrench className={className} aria-hidden="true" />;
-    case "Wind":
-      return <Wind className={className} aria-hidden="true" />;
-    case "Crosshair":
-      return <Crosshair className={className} aria-hidden="true" />;
-    case "Cog":
-      return <Cog className={className} aria-hidden="true" />;
-    case "Thermometer":
-      return <Thermometer className={className} aria-hidden="true" />;
-    case "ClipboardCheck":
-      return <ClipboardCheck className={className} aria-hidden="true" />;
-    case "Hammer":
-      return <Hammer className={className} aria-hidden="true" />;
-    default:
-      return <Wrench className={className} aria-hidden="true" />;
-  }
+  const Icon = SERVICE_ICON_MAP[iconName] ?? Wrench;
+  return <Icon className={className} aria-hidden="true" />;
 }
 
 function formatServiceCounter(index: number, total: number): string {
@@ -366,11 +359,7 @@ function MobileServiceAccordion({
 
 export function ServicesSection() {
   const handleSelectService = useCallback((category: string) => {
-    window.dispatchEvent(
-      new CustomEvent("select-service-category", {
-        detail: { category },
-      })
-    );
+    dispatchServiceCategorySelect(category);
     smoothScrollTo("reservasi");
   }, []);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import {
   ChevronLeft,
@@ -13,6 +13,7 @@ import {
 import { useReducedMotion } from "framer-motion";
 import videosData from "@/data/videos.json";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { useCarouselTrack } from "@/hooks/useCarouselTrack";
 import { parseVideoEmbed, type ParsedVideoEmbed } from "@/lib/video-embed";
 
 interface VideoItem {
@@ -129,6 +130,11 @@ function VideoPortfolioCard({
 
   const activeEmbedUrl = parsed.autoplayEmbedUrl || parsed.embedUrl;
   const shouldRenderIframe = isActive && !embedError && Boolean(activeEmbedUrl);
+  const handlePosterError = () => {
+    if (imgSrc !== FALLBACK_POSTER) {
+      setImgSrc(FALLBACK_POSTER);
+    }
+  };
 
   return (
     <div
@@ -144,7 +150,7 @@ function VideoPortfolioCard({
             parsed={parsed}
             iframeSrc={activeEmbedUrl}
             imgSrc={imgSrc}
-            onImgError={() => setImgSrc(FALLBACK_POSTER)}
+            onImgError={handlePosterError}
             onEmbedError={() => setEmbedError(true)}
             onClose={onDeactivate}
           />
@@ -157,7 +163,7 @@ function VideoPortfolioCard({
               loading="lazy"
               sizes="(max-width: 640px) 78vw, 280px"
               className="object-cover pointer-hover-zoom transition-transform duration-300 ease-industrial"
-              onError={() => setImgSrc(FALLBACK_POSTER)}
+              onError={handlePosterError}
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-black/40 pointer-events-none" />
@@ -225,154 +231,29 @@ function VideoPortfolioCard({
 }
 
 export function PortfolioSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const activeIndexRef = useRef(0);
-  const settledIndexRef = useRef(0);
-  const pendingTargetRef = useRef<number | null>(null);
-  const rafIdRef = useRef<number | null>(null);
-  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [announcement, setAnnouncement] = useState("");
   const shouldReduceMotion = useReducedMotion();
 
   const videos = (videosData as VideoItem[]).slice(0, 6);
   const totalSlides = videos.length;
 
-  const getNearestSlideIndex = useCallback((track: HTMLDivElement): number => {
-    const slides = Array.from(track.children) as HTMLElement[];
-    if (slides.length === 0) return 0;
-
-    const currentScroll = track.scrollLeft;
-    let nearestIdx = 0;
-    let minDistance = Infinity;
-
-    for (let i = 0; i < slides.length; i++) {
-      const distance = Math.abs(slides[i].offsetLeft - currentScroll);
-      if (distance < minDistance) {
-        minDistance = distance;
-        nearestIdx = i;
-      }
-    }
-
-    return nearestIdx;
-  }, []);
-
-  const scrollToSlide = useCallback(
-    (targetIndex: number, announceMove = true) => {
-      const track = trackRef.current;
-      if (!track) return;
-
-      const slides = Array.from(track.children) as HTMLElement[];
-      if (slides.length === 0) return;
-
-      const normalizedIndex =
-        ((targetIndex % slides.length) + slides.length) % slides.length;
-      const targetSlide = slides[normalizedIndex];
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft = Math.min(targetSlide.offsetLeft, maxScroll);
-
-      pendingTargetRef.current = normalizedIndex;
-      activeIndexRef.current = normalizedIndex;
-      setActiveIndex(normalizedIndex);
-
-      const behavior: ScrollBehavior = shouldReduceMotion ? "auto" : "smooth";
-      track.scrollTo({ left: targetLeft, behavior });
-
-      if (behavior === "auto" || Math.abs(track.scrollLeft - targetLeft) < 2) {
-        pendingTargetRef.current = null;
-        if (announceMove && settledIndexRef.current !== normalizedIndex) {
-          settledIndexRef.current = normalizedIndex;
-          setAnnouncement(
-            `Menampilkan video ${normalizedIndex + 1} dari ${slides.length}`
-          );
-        }
-      }
-    },
-    [shouldReduceMotion]
+  const formatAnnouncement = useCallback(
+    (index: number, total: number) =>
+      `Menampilkan video ${index + 1} dari ${total}`,
+    []
   );
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const handleSettled = () => {
-      const nearest = pendingTargetRef.current ?? getNearestSlideIndex(track);
-      pendingTargetRef.current = null;
-
-      if (activeIndexRef.current !== nearest) {
-        activeIndexRef.current = nearest;
-        setActiveIndex(nearest);
-      }
-
-      if (settledIndexRef.current !== nearest) {
-        settledIndexRef.current = nearest;
-        setAnnouncement(`Menampilkan video ${nearest + 1} dari ${totalSlides}`);
-      }
-    };
-
-    const handleScroll = () => {
-      if (pendingTargetRef.current !== null) {
-        if (!("onscrollend" in window)) {
-          if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
-          settleTimerRef.current = setTimeout(handleSettled, 150);
-        }
-        return;
-      }
-
-      if (rafIdRef.current !== null) return;
-      rafIdRef.current = window.requestAnimationFrame(() => {
-        rafIdRef.current = null;
-        const nearest = getNearestSlideIndex(track);
-        if (activeIndexRef.current !== nearest) {
-          activeIndexRef.current = nearest;
-          setActiveIndex(nearest);
-        }
-      });
-
-      if (!("onscrollend" in window)) {
-        if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
-        settleTimerRef.current = setTimeout(handleSettled, 150);
-      }
-    };
-
-    track.addEventListener("scroll", handleScroll, { passive: true });
-    if ("onscrollend" in window) {
-      track.addEventListener("scrollend", handleSettled);
-    }
-
-    return () => {
-      track.removeEventListener("scroll", handleScroll);
-      if ("onscrollend" in window) {
-        track.removeEventListener("scrollend", handleSettled);
-      }
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
-      }
-      if (settleTimerRef.current) {
-        clearTimeout(settleTimerRef.current);
-      }
-    };
-  }, [getNearestSlideIndex, totalSlides]);
-
-  const handleScrollTrack = (direction: "left" | "right") => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll <= 0) return;
-
-    const current = pendingTargetRef.current ?? activeIndexRef.current;
-    if (direction === "right") {
-      const isAtEnd = track.scrollLeft >= maxScroll - 10;
-      scrollToSlide(isAtEnd ? 0 : current + 1);
-      return;
-    }
-
-    const isAtStart = track.scrollLeft <= 10;
-    scrollToSlide(isAtStart ? totalSlides - 1 : current - 1);
-  };
+  const {
+    trackRef,
+    activeIndex,
+    announcement,
+    scrollToSlide,
+    scrollByDirection: handleScrollTrack,
+  } = useCarouselTrack({
+    totalSlides,
+    shouldReduceMotion,
+    formatAnnouncement,
+  });
 
   return (
     <section

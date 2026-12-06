@@ -278,17 +278,18 @@ Layout mengikuti sistem grid 12-kolom yang disiplin pada desktop (lebar kontaine
 
 ### Mapping Grid ke Seksi PRD
 
-| Seksi PRD        | Desktop (12-col)                                                                  | Tablet (8-col)                         | Mobile (4-col)                                                             |
-| ---------------- | --------------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------- |
-| Navbar           | Full-width, container centered                                                    | Full-width                             | Full-width + hamburger                                                     |
-| Hero             | Full-width, konten centered                                                       | Full-width                             | Full-width, stack vertical                                                 |
-| Tentang Kami     | 6+6 split (narasi + 3 USP kiri, bento foto kanan)                                 | 8 full stack                           | 4 full stack                                                               |
-| Katalog Layanan  | Master-Detail 5+7 split (indeks 9 layanan kiri, panel detail height-locked kanan) | Accordion ringkas non-eksklusif (< lg) | Accordion ringkas non-eksklusif (9 baris padat, item pertama terbuka awal) |
-| Portofolio Video | Carousel horizontal (dots + counter)                                              | Carousel horizontal                    | Carousel horizontal                                                        |
-| Testimoni        | Carousel horizontal (dots 44×44px)                                                | Carousel horizontal                    | Carousel horizontal                                                        |
-| Form Reservasi   | 8 kolom centered                                                                  | 8 kolom full                           | 4 full stack                                                               |
-| Lokasi & Info    | 6+6 split (info + peta)                                                           | 8 full stack                           | 4 full stack                                                               |
-| Footer           | 3+3+3+3 grid (9 layanan dari JSON)                                                | 4+4 grid                               | 4 full stack (+ padding sticky bar)                                        |
+| Seksi PRD        | Desktop (12-col)                                                                  | Tablet (8-col)                          | Mobile (4-col)                                                             |
+| ---------------- | --------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
+| Navbar           | Full-width, container centered                                                    | Full-width                              | Full-width + hamburger                                                     |
+| Hero             | Diagonal indigo + masked foto kanan (`58%`) + floating 4-kolom value bar          | Full-bleed overlay + 2×2 value bar      | Full-bleed overlay + 2×2 value bar                                         |
+| Layanan Unggulan | 6 kartu ringkas sejajar (`lg:grid-cols-6`)                                        | 3×2 grid (`sm:grid-cols-3`)             | 2×3 grid (`grid-cols-2`)                                                   |
+| Tentang Kami     | 6+6 split (narasi + 3 USP kiri, bento 3 foto kanan)                               | 8 full stack (bento atas, narasi bawah) | 4 full stack (bento atas, narasi bawah)                                    |
+| Katalog Layanan  | Master-Detail 5+7 split (indeks 9 layanan kiri, panel detail height-locked kanan) | Accordion ringkas non-eksklusif (< lg)  | Accordion ringkas non-eksklusif (9 baris padat, item pertama terbuka awal) |
+| Portofolio Video | Carousel horizontal 4 kartu terlihat (dots + counter)                             | Carousel horizontal (`280px`)           | Carousel horizontal (`78vw`)                                               |
+| Testimoni        | Carousel horizontal 3 kartu terlihat (dots 44×44px)                               | Carousel horizontal (`340px`)           | Carousel horizontal (`85vw`)                                               |
+| Form Reservasi   | Centered `max-w-3xl`                                                              | Centered `max-w-3xl`                    | 4 full stack                                                               |
+| Lokasi & Info    | 6+6 split (info + peta)                                                           | 8 full stack                            | 4 full stack                                                               |
+| Footer           | 3+3+3+3 grid (9 layanan dari JSON)                                                | 4+4 grid                                | 4 full stack (+ padding sticky bar)                                        |
 
 ### Spacing Rules
 
@@ -393,15 +394,15 @@ Sesuai PRD Seksi 3.6 — carousel horizontal, auto-slide 5 detik, pause on hover
 
 Sesuai PRD Seksi 3.5 — carousel horizontal scroll, rasio 9:16, maks 6 video:
 
-| Aspek              | Spesifikasi                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| **Dimensi**        | Lebar `280px`, rasio `9:16` (tinggi `497px`)                                         |
-| **Border**         | `1.5px solid #E2E8F0`                                                                |
-| **Radius**         | `rounded-xl (0.75rem)`                                                               |
-| **Overflow**       | `hidden` — iframe embed memenuhi kartu                                               |
-| **Loading**        | Lazy load via Intersection Observer                                                  |
-| **Fallback**       | Thumbnail statis + overlay gradient + tombol "Tonton di [Platform]" (outline button) |
-| **Platform badge** | Badge platform minimalis di pojok atas (contoh: `TIKTOK`, `YOUTUBE SHORTS`)          |
+| Aspek              | Spesifikasi                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| **Dimensi**        | Mobile `78vw`, tablet `280px`, desktop `lg:w-[calc((100%-72px)/4)]` (4 kolom), rasio `9:16` |
+| **Border**         | `1px solid #E2E8F0` (`border-border-light`)                                                 |
+| **Radius**         | `rounded-xl (0.75rem)`                                                                      |
+| **Overflow**       | `hidden` — iframe embed memenuhi kartu saat pemutar aktif                                   |
+| **Loading**        | Thumbnail lazy-loaded (`loading="lazy"`), iframe dimuat on-click saat tombol Putar ditekan  |
+| **Fallback**       | Thumbnail statis + overlay gradient + tombol "Tonton di [Platform]" (outline button)        |
+| **Platform badge** | Badge platform minimalis di pojok atas (contoh: `TIKTOK`, `YOUTUBE SHORTS`)                 |
 
 ### Input Fields (Form Reservasi)
 
@@ -419,25 +420,35 @@ Sesuai PRD Seksi 3.3 — 8 field form:
 | **Placeholder**    | Warna `outline (#777584)`                                                                                               |
 | **Error message**  | `body-sm` (Inter 13px/400), warna `error (#ba1a1a)`                                                                     |
 | **Plat Nomor**     | Inset badge monospace bold — visual khas otomotif                                                                       |
-| **Date Picker**    | shadcn/ui Calendar, min H+1, maks H+30                                                                                  |
-| **Select**         | shadcn/ui Select dengan dropdown, border konsisten                                                                      |
+| **Date Picker**    | Quick-pick chips (`Besok`, `Lusa`, `Akhir Pekan`) + `<input type="date">` native WIB (`min` H+1, `max` H+30)            |
+| **Select**         | Grid radio chips interaktif (`fieldset` + radio pills) dari `services.json`                                             |
 | **Textarea**       | Min height `120px`, resize vertical only                                                                                |
 
 ### Hero Section
 
-Sesuai PRD Seksi 3.1 & Opsi 1 (Precision Full-Bleed Overlay):
+Sesuai desain final yang disetujui:
 
-| Aspek                     | Spesifikasi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Background**            | Desktop (`lg+`): Full-bleed image workshop (`hero-workshop.webp`) di atas kanvas `secondary (#1E1B4B)`, overlay gradient direksional kiri-ke-kanan `linear-gradient(95deg, rgba(30,27,75,0.97) 0%, rgba(29,21,131,0.88) 44%, rgba(29,21,131,0.42) 74%, rgba(30,27,75,0.20) 100%)`. Mobile/Tablet (`< lg`): **Top Photo Peek** (`flex-1 min-h-[155px]` / `240px` tablet) mengisi sisa atas viewport lalu memudar mulus (`#1E1B4B`) ke blok teks agar foto mekanik selalu menempel rapi tanpa ruang kosong                                                                                                                                                                                      |
-| **Min height**            | Mobile/Tablet (`< lg`): `min-h-[100svh]` pas 1 layar viewport (dari Top Photo Peek hingga row CTA sekunder di bawah); Desktop (`lg+`): `min-h-[640px]`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **Headline (`<h1>`)**     | Satu `<h1>` bertingkat: baris atas eyebrow SEO (`Bengkel Mobil Bunul — Servis & Reparasi Mobil Malang`), baris utama `display-lg` (`Servis Hemat,`) + blok highlight struktural `rounded (4px)` `bg-[#FD9935] text-[#1E1B4B]` pada **`Mobil Sehat.`**                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Sub-headline**          | `body-lg` (Inter 18px/400), warna `inverse-on-surface (#eff1f3)`, menyebut **13 teknisi terlatih**, scanner OBD-2, dan estimasi tertulis di awal                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Badge atas headline**   | Chip lokasi `KOTA MALANG` + badge status operasional real-time WIB (`Buka Sekarang • 08:00 - 17:00 WIB`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **CTA Primer**            | Tombol pill amber `tertiary-accent (#FD9935)` teks `secondary (#1E1B4B)` — `"Reservasi Jadwal Servis"` (full-width di `< sm`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **CTA Sekunder**          | Desktop: tombol pill gelap transparan border `white/30` (`0851-0020-7777`) + tautan ringan `"Lihat Layanan"`. Mobile (`< sm`): grid 2-kolom sejajar (`0851-0020-7777`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `Lihat Layanan`) untuk menghemat tinggi layar |
-| **Telemetry & Trust Bar** | 1) **Dark Chassis Telemetry Pill** (`bg-secondary/90 backdrop-blur-md border border-border-dark`, pojok kanan bawah area foto pada desktop `lg+`, dan tepat di bawah lipatan `100svh` Hero pada mobile `< lg`) berisi 3 metrik `tabular-nums`: `★ 4.9/5` (`500+ Ulasan Google` → `#testimoni`), `13` (`Teknisi Terlatih`), `30 Hari` (`Garansi 1.000 KM`). 2) **Single Floating Trust Bar** (`#FFFFFF`, `rounded-lg`, `border 1px #E2E8F0`, pembagi `1px` `divide-x`, grid `2×2` mobile → `4` kolom desktop) membelah transisi bawah Hero (`100% Transparan`, `Diagnostik OBD-2`, `Buka Setiap Hari`, `Antar-Jemput`). Elemen statis tidak diberi efek hover/lift agar affordance tetap jujur |
-| **LCP & Animasi**         | Gambar hero & `<h1>` langsung render tampak penuh (tanpa `opacity: 0` awal agar LCP optimal); interaksi tombol memakai transisi CSS `transform`/`opacity` dan menghormati `prefers-reduced-motion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Aspek                     | Spesifikasi                                                                                                                                                                                                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Background**            | Kanvas `.hero-bg-gradient` (`linear-gradient(135deg, #1e1b4b 0%, #1d1583 55%, #353299 100%)`), foto `hero-workshop.webp` di kontainer kanan `lg:w-[58%]` dengan `.hero-image-mask` pada desktop dan vertical indigo overlay pada `< lg`, ditutup lengkungan bawah `rounded-t-[2rem]` / `sm:rounded-t-[2.5rem]` |
+| **Min height**            | Fleksibel mengikuti konten dengan `pt-16` dan padding responsif (`pb-20` hingga `lg:pb-28`)                                                                                                                                                                                                                    |
+| **Headline (`<h1>`)**     | `Servis Hemat,` + highlight block `rounded-lg bg-tertiary-accent text-secondary` pada **`Mobil Sehat.`**                                                                                                                                                                                                       |
+| **Sub-headline**          | `body-lg` (Inter), menyebut **13 teknisi terlatih**, scanner diagnostik OBD-2, **Bengkel Mobil Bunul**, dan estimasi biaya tertulis di awal                                                                                                                                                                    |
+| **Badge atas headline**   | Chip lokasi `Kota Malang` + jam operasional `BUSINESS_INFO.openingHoursLabel` (`Setiap Hari: 08:00 - 17:00 WIB`)                                                                                                                                                                                               |
+| **CTA Primer**            | Tombol pill amber `tertiary-accent (#FD9935)` teks `secondary (#1E1B4B)` — `"Reservasi Jadwal Servis"` (full-width di `< sm`)                                                                                                                                                                                  |
+| **CTA Sekunder**          | Tombol pill outline `border-2 border-white/75 bg-secondary/45` menampilkan ikon WhatsApp & `0851-0020-7777` (`phoneHref` + `phone_click`)                                                                                                                                                                      |
+| **Telemetry & Trust Bar** | 1) **Compact Telemetry Pill** (`★ 4.9/5                                                                                                                                                                                                                                                                        | 500+ Ulasan Google | Garansi 30 Hari / 1.000 KM`) menuju `#testimoni`. 2) **Floating Value Propositions Bar** (`#FFFFFF`, `rounded-2xl`/`lg:rounded-full`, grid `2×2`mobile →`4`kolom desktop):`Teknisi Berpengalaman & Terlatih`, `Peralatan Modern & Lengkap`, `Proses Rapi & Transparan`, `Garansi Pekerjaan` |
+| **LCP & Animasi**         | Gambar hero (`loading="eager"`, `fetchPriority="high"`) & `<h1>` langsung render tampak penuh (Server Component tanpa `opacity: 0` awal agar LCP optimal); interaksi tombol memakai transisi CSS dan menghormati `prefers-reduced-motion`                                                                      |
+
+### Featured Services Section (Layanan Unggulan Kami)
+
+Bagian ringkas `#layanan-unggulan` di antara Hero dan Tentang Kami untuk memperkenalkan 6 layanan utama secara cepat:
+
+| Aspek          | Spesifikasi                                                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layout**     | Grid `2` kolom (`< sm`), `3` kolom (`sm`), `6` kolom (`lg+`), judul dengan garis aksen amber kiri-kanan                                      |
+| **Background** | `surface (#f7f9fb)`                                                                                                                          |
+| **Kartu**      | `rounded-2xl`, foto header (`h-24 sm:h-28`), ikon lingkaran mengambang `tertiary-accent (#FD9935)` berborder putih, judul + subjudul ringkas |
 
 ### About Section (Tentang Kami)
 
@@ -447,24 +458,24 @@ Sesuai PRD Seksi 3.2:
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Layout**     | Split 6+6 (Server Component): narasi + 3 USP + CTA pill `"Konsultasi Sekarang"` di kiri; kolase bento 1 foto utama + 2 foto detail dengan sudut arsitektural di kanan. Stack di mobile |
 | **Background** | `surface (#f7f9fb)`                                                                                                                                                                    |
-| **Heading**    | `headline-xl` dengan eyebrow/kategori `TENTANG KAMI`                                                                                                                                   |
-| **Body**       | `body-lg` (Inter 18px), narasi sejarah & filosofi bengkel                                                                                                                              |
-| **USP Cards**  | 3–4 poin keunggulan, masing-masing: ikon 32px dalam lingkaran `primary-fixed (#e2dfff)`, judul `headline-sm`, deskripsi `body-sm`                                                      |
-| **Contoh USP** | "13 Teknisi Terlatih", "Garansi Servis", "Sparepart Original", "Transparan & Jujur"                                                                                                    |
+| **Heading**    | `headline-xl` dengan eyebrow/kategori `MENGAPA MEMILIH KAMI`                                                                                                                           |
+| **Body**       | `body-lg` (Inter 18px), narasi sejarah sejak 2016 & estimasi tertulis di awal                                                                                                          |
+| **USP Cards**  | 3 poin keunggulan, masing-masing: ikon `20px` (`w-5 h-5`) dalam lingkaran `44px` (`w-11 h-11`) `primary-fixed (#e2dfff)`, judul `headline-sm`, deskripsi `body-sm`                     |
+| **Contoh USP** | "Proteksi Kendaraan & Part OEM", "Diagnostik Mesin & Sensor OBD-2", "Sistem Rem & Kaki-kaki Andal"                                                                                     |
 
 ### Location Section (Informasi & Lokasi)
 
 Sesuai PRD Seksi 3.7:
 
-| Aspek          | Spesifikasi                                                                    |
-| -------------- | ------------------------------------------------------------------------------ |
-| **Layout**     | Split 6+6: info kontak kiri, Google Maps embed kanan. Stack di mobile          |
-| **Background** | `secondary (#1E1B4B)` — dark section untuk kontras dramatis                    |
-| **Teks**       | Warna `inverse-on-surface (#eff1f3)`                                           |
-| **Border**     | `1px solid #312E81` (border-dark)                                              |
-| **Info items** | Ikon + teks: Alamat, Jam Operasional (Setiap Hari: 08:00 - 17:00 WIB), Telepon |
-| **Peta**       | Google Maps iframe embed, border `2px solid #312E81`, radius `rounded-lg`      |
-| **CTA**        | Tombol pill "Hubungi via WhatsApp" — `tertiary-accent (#FD9935)`               |
+| Aspek          | Spesifikasi                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Layout**     | Split 6+6: info kontak kiri, Google Maps embed kanan. Stack di mobile                                      |
+| **Background** | `secondary (#1E1B4B)` — dark section untuk kontras dramatis                                                |
+| **Teks**       | Warna `inverse-on-surface (#eff1f3)`                                                                       |
+| **Border**     | `1px solid #312E81` (border-dark)                                                                          |
+| **Info items** | Ikon + teks: Alamat, Jam Operasional (`Setiap Hari: 08:00 - 17:00 WIB`), Telepon / WhatsApp hotline        |
+| **Peta**       | Google Maps iframe embed dengan gesture guard, border `border-border-dark`, radius `rounded-xl`            |
+| **CTA**        | Tombol pill `"Petunjuk Arah Google Maps"` — `tertiary-accent (#FD9935)` + tombol `"Buka Rute"` di pin peta |
 
 ### Footer
 
@@ -505,15 +516,15 @@ Sesuai PRD Seksi 3.3 — wrapper section untuk form:
 
 Sesuai PRD Seksi 5.4, semua animasi menggunakan Framer Motion:
 
-| Elemen                | Animasi                                                          | Trigger                   | Params                                                    |
-| --------------------- | ---------------------------------------------------------------- | ------------------------- | --------------------------------------------------------- |
-| Seksi halaman         | Fade-in + slide-up                                               | Scroll into view (once)   | `opacity: 0→1, y: 16→0, duration: 350ms`                  |
-| Kartu layanan / USP   | Stagger children                                                 | Scroll into view          | `staggerChildren: 60ms, opacity: 0→1, y: 12→0`            |
-| Hero text & LCP image | Langsung tampil penuh (tanpa `opacity: 0` awal agar LCP optimal) | Page load / SSR           | `—`                                                       |
-| Tombol CTA            | Scale + shadow                                                   | Hover / Active            | `active:scale(0.97)`, `shadow-sm` → `shadow-md`           |
-| Navbar                | Background + blur                                                | Scroll > 50px             | `rgba(247,249,251,0.90)`, `blur(12px)`, `duration: 300ms` |
-| Testimoni carousel    | Slide horizontal                                                 | Auto-play 5s + swipe/drag | `x offset, spring easing`                                 |
-| Video carousel        | Slide horizontal                                                 | Manual scroll/drag        | `momentum scroll`                                         |
+| Elemen                | Animasi                                                          | Trigger                   | Params                                                                      |
+| --------------------- | ---------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| Seksi halaman         | Fade-in + slide-up                                               | Scroll into view (once)   | `ScrollReveal`: `opacity: 0→1, y: 16→0, duration: 300ms`                    |
+| Kartu layanan / USP   | Hover / active feedback & section entrance                       | Hover / Scroll into view  | CSS `industrial` + `ScrollReveal` (stagger opsional via `StaggerContainer`) |
+| Hero text & LCP image | Langsung tampil penuh (tanpa `opacity: 0` awal agar LCP optimal) | Page load / SSR           | `—`                                                                         |
+| Tombol CTA            | Scale + shadow                                                   | Hover / Active            | `active:scale(0.97)`, `shadow-sm` → `shadow-md`                             |
+| Navbar                | Background + blur                                                | Scroll > 50px             | `rgba(247,249,251,0.90)`, `blur(12px)`, `duration: 300ms`                   |
+| Testimoni carousel    | Slide horizontal                                                 | Auto-play 5s + swipe/drag | `x offset, spring easing`                                                   |
+| Video carousel        | Slide horizontal                                                 | Manual scroll/drag        | `momentum scroll`                                                           |
 
 **Aksesibilitas animasi:** Semua animasi dihormati `prefers-reduced-motion: reduce` — jika aktif, animasi dinonaktifkan dan elemen langsung tampil tanpa transisi.
 
