@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
+import servicesData from "@/data/services.json";
 import { SectionLink } from "@/components/ui/SectionLink";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import {
@@ -44,7 +45,7 @@ const FOOTER_NAV_LINKS = [
   { href: "#tentang-kami", label: "Tentang Kami" },
   { href: "#layanan", label: "Katalog Layanan" },
   { href: "#portofolio", label: "Portofolio Kerja" },
-  { href: "#testimoni", label: "Testimoni Kustomer" },
+  { href: "#testimoni", label: "Testimoni Pelanggan" },
   { href: "#faq", label: "FAQ & Garansi" },
   { href: "#reservasi", label: "Formulir Reservasi" },
   { href: "#lokasi", label: "Lokasi & Peta" },
@@ -53,7 +54,8 @@ const FOOTER_NAV_LINKS = [
 export function Footer() {
   return (
     <footer
-      className="w-full bg-[#1E1B4B] text-white pt-12 sm:pt-16 pb-8 border-t border-border-dark"
+      id="site-footer"
+      className="w-full bg-[#1E1B4B] text-white pt-12 sm:pt-16 pb-10 sm:pb-8 border-t border-border-dark"
       role="contentinfo"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -77,18 +79,26 @@ export function Footer() {
 
             <p className="font-body text-xs sm:text-sm text-surface-container-high leading-relaxed">
               Pusat reparasi, diagnostik mesin komputerisasi, dan perawatan
-              performa kendaraan bergaransi dengan integritas mekanik
-              bersertifikat terpercaya sejak 2016.
+              performa kendaraan bergaransi dengan integritas teknisi terlatih
+              terpercaya sejak 2016.
             </p>
 
             <address className="not-italic space-y-2 pt-1 font-body text-xs text-surface-container-high leading-relaxed">
-              <div className="font-bold text-white">{BUSINESS_INFO.legalName}</div>
+              <div className="font-bold text-white">
+                {BUSINESS_INFO.legalName}
+              </div>
               <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-accent-amber-deep shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin
+                  className="w-3.5 h-3.5 text-accent-amber-deep shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>{BUSINESS_INFO.fullAddress}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-whatsapp-green shrink-0" aria-hidden="true" />
+                <Phone
+                  className="w-3.5 h-3.5 text-whatsapp-green shrink-0"
+                  aria-hidden="true"
+                />
                 <TrackedLink
                   href={BUSINESS_INFO.phoneHref}
                   eventName="phone_click"
@@ -161,34 +171,17 @@ export function Footer() {
               <span>Layanan Spesialis</span>
             </h3>
             <ul className="space-y-2 font-body text-xs text-surface-container-high">
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Servis Mesin &amp; Tune Up</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Sistem Rem &amp; ABS</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Transmisi Otomatis &amp; Manual</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Kelistrikan &amp; ECU Scanning</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Servis &amp; Flushing AC Mobil</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Kaki-kaki &amp; Spooring 3D</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep" />
-                <span>Body Repair &amp; Cat Oven</span>
-              </li>
+              {servicesData.map((service) => (
+                <li key={service.id}>
+                  <SectionLink
+                    href="#layanan"
+                    className="inline-flex items-center gap-2 py-0.5 hover:text-tertiary-accent transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep shrink-0" />
+                    <span>{service.title}</span>
+                  </SectionLink>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -217,7 +210,7 @@ export function Footer() {
               eventLocation="footer"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 w-full min-h-[44px] justify-center bg-whatsapp-green hover:bg-[#1ebd58] text-white font-label text-xs font-bold py-3 px-4 rounded-lg shadow-sm transition-all hover:scale-[1.01]"
+              className="inline-flex items-center gap-2 w-full min-h-[44px] justify-center bg-whatsapp-green-dark hover:bg-whatsapp-green-deep text-white font-label text-xs font-bold py-3 px-4 rounded-full shadow-sm transition-[transform,background-color] duration-150 active:scale-[0.97] select-none"
             >
               <Phone className="w-4 h-4" />
               <span>Chat Admin Bengkel</span>
@@ -240,7 +233,8 @@ export function Footer() {
               href="#reservasi"
               className="hover:text-white transition-colors"
             >
-              Privasi: Reservasi Langsung ke WhatsApp (Tanpa Simpan Data Eksternal)
+              Privasi: Reservasi Langsung ke WhatsApp (Tanpa Simpan Data
+              Eksternal)
             </SectionLink>
           </div>
         </div>

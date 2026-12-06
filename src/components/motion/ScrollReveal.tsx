@@ -15,7 +15,7 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   delay = 0,
-  duration = motionTokens.duration.deliberate,
+  duration = motionTokens.duration.normal,
   direction = "up",
   className = "",
 }: ScrollRevealProps) {
@@ -27,18 +27,18 @@ export function ScrollReveal({
 
   const offset = 16;
   const initialVariants = {
-    up: { opacity: 1, y: offset },
-    down: { opacity: 1, y: -offset },
-    left: { opacity: 1, x: offset },
-    right: { opacity: 1, x: -offset },
-    none: { opacity: 1 },
+    up: { opacity: 0, y: offset },
+    down: { opacity: 0, y: -offset },
+    left: { opacity: 0, x: offset },
+    right: { opacity: 0, x: -offset },
+    none: { opacity: 0 },
   };
 
   return (
     <motion.div
       initial={initialVariants[direction]}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
         duration,
         delay,

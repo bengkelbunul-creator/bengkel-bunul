@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { FeaturedServicesSection } from "@/components/sections/FeaturedServicesSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
@@ -18,6 +20,7 @@ export default function Home() {
       {/* Main Single-Page Sections Landmark */}
       <main className="flex-1 w-full" role="main">
         <HeroSection />
+        <FeaturedServicesSection />
         <AboutSection />
         <ServicesSection />
         <PortfolioSection />
@@ -29,6 +32,9 @@ export default function Home() {
 
       {/* Footer Landmark */}
       <Footer />
+
+      {/* Smart Mobile Sticky Conversion Bar (< 640px) */}
+      <MobileStickyBar />
     </div>
   );
 }

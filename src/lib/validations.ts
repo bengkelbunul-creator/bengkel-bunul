@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getWibDateOffsetYMD, parseYMD } from "./date.ts";
 
 export const reservationSchema = z.object({
   nama: z
@@ -31,19 +32,15 @@ export const reservationSchema = z.object({
     .string()
     .min(1, "Pilih tanggal rencana kedatangan")
     .refine((val) => {
-      const selected = new Date(val);
-      selected.setHours(0, 0, 0, 0);
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(0, 0, 0, 0);
-      return selected >= tomorrow;
+      const selected = parseYMD(val);
+      const minDate = parseYMD(getWibDateOffsetYMD(1));
+      if (!selected || !minDate) return false;
+      return selected >= minDate;
     }, "Tanggal kedatangan minimal H+1 dari hari ini")
     .refine((val) => {
-      const selected = new Date(val);
-      selected.setHours(0, 0, 0, 0);
-      const maxDate = new Date();
-      maxDate.setDate(maxDate.getDate() + 30);
-      maxDate.setHours(0, 0, 0, 0);
+      const selected = parseYMD(val);
+      const maxDate = parseYMD(getWibDateOffsetYMD(30));
+      if (!selected || !maxDate) return false;
       return selected <= maxDate;
     }, "Tanggal kedatangan maksimal H+30 hari"),
   waktu: z.enum(["pagi", "siang"] as const, {

@@ -17,3 +17,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Judgement-call conventions for code review → read `CODING_STANDARDS.md`.
 - Netlify / GA4 / `.co.id` launch checklist and known gotchas → read `docs/deployment-runbook.md`.
 - Current release status, Phase 1 next steps, and Phase 2+ roadmap → read `docs/roadmap.md`.
+
+## UI/UX & Redesign Skill Workflow
+
+- **Design Tokens & Specs**: Always read `DESIGN.md` before any UI edit. Use `learn-taste` (`.agents/skills/learn-taste`) to persist new design corrections/rules into `DESIGN.md`.
+- **Design & Polish**: Combine `ui-ux-designer` with `emil-design-eng` (`.agents/skills/`) for component craft, interaction states, and visual polish.
+- **Implementation & Motion (`framer-motion`)**: Use `frontend-developer` with `animate`, `choreograph`, `animation-performance`, and `mobile-native` (`.agents/skills/`).
+- **Audit & QA**: Use `ui-visual-validator` alongside `fix-layout-shift`, `break-ui`, and `review-animations` (`.agents/skills/`).

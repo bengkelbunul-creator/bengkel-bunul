@@ -22,7 +22,10 @@ export function FaqSection() {
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 font-label text-xs font-bold bg-primary-fixed text-primary px-3.5 py-1.5 rounded uppercase tracking-widest mb-3">
-            <HelpCircle className="w-3.5 h-3.5 text-accent-amber-deep" aria-hidden="true" />
+            <HelpCircle
+              className="w-3.5 h-3.5 text-accent-amber-deep"
+              aria-hidden="true"
+            />
             <span>PERTANYAAN UMUM &amp; GARANSI</span>
           </div>
           <h2
@@ -32,7 +35,8 @@ export function FaqSection() {
             Informasi Servis, Garansi &amp; Antar-Jemput
           </h2>
           <p className="font-body text-sm sm:text-base text-on-surface-variant mt-2 max-w-xl leading-relaxed">
-            Jawaban ringkas mengenai cakupan merek mobil, transparansi estimasi tertulis, serta ketentuan garansi di {BUSINESS_INFO.legalName}.
+            Jawaban ringkas mengenai cakupan merek mobil, transparansi estimasi
+            tertulis, serta ketentuan garansi di {BUSINESS_INFO.legalName}.
           </p>
         </div>
 
@@ -60,7 +64,7 @@ export function FaqSection() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
           <SectionLink
             href="#reservasi"
-            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary-container hover:bg-primary text-white font-label text-xs sm:text-sm font-bold transition-colors shadow-sm"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary-container hover:bg-primary text-white font-label text-xs sm:text-sm font-bold transition-[transform,background-color] duration-150 active:scale-[0.97] select-none shadow-sm"
           >
             Lanjut ke Formulir Reservasi
           </SectionLink>
@@ -70,9 +74,12 @@ export function FaqSection() {
             eventLocation="faq"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-surface-container text-primary border border-border-medium font-label text-xs sm:text-sm font-bold transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-surface-container text-primary border border-border-medium font-label text-xs sm:text-sm font-bold transition-[transform,background-color] duration-150 active:scale-[0.97] select-none"
           >
-            <MessageSquare className="w-4 h-4 text-whatsapp-green shrink-0" aria-hidden="true" />
+            <MessageSquare
+              className="w-4 h-4 text-whatsapp-green shrink-0"
+              aria-hidden="true"
+            />
             <span>Tanya Admin ({BUSINESS_INFO.phoneDisplay})</span>
           </TrackedLink>
         </div>

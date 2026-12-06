@@ -66,7 +66,7 @@ export function LocationSection() {
                 <Clock className="w-5 h-5 text-accent-amber-deep shrink-0 mt-0.5" />
                 <div>
                   <div className="font-headline text-sm font-bold text-white">
-                    Jam Kerja Mekanik
+                    Jam Operasional Workshop
                   </div>
                   <p className="font-body text-xs sm:text-sm text-surface-container-high mt-0.5">
                     {BUSINESS_INFO.openingHoursLabel}
@@ -134,7 +134,7 @@ export function LocationSection() {
                 eventLocation="location_cta"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent-amber-deep hover:bg-tertiary-container text-white font-label text-sm font-bold transition-all ease-industrial shadow-[0_4px_12px_rgba(249,150,50,0.35)] group"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-tertiary-accent hover:bg-tertiary-fixed-dim text-secondary font-label text-sm font-bold transition-[transform,background-color,box-shadow] duration-150 ease-industrial active:scale-[0.97] shadow-md select-none group"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Petunjuk Arah Google Maps</span>
@@ -157,7 +157,9 @@ export function LocationSection() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className={`w-full h-full transition-opacity duration-200 ${
-                    mapInteractive ? "pointer-events-auto" : "pointer-events-none"
+                    mapInteractive
+                      ? "pointer-events-auto"
+                      : "pointer-events-none"
                   }`}
                 />
 
@@ -176,11 +178,13 @@ export function LocationSection() {
                   <button
                     type="button"
                     onClick={() => setMapInteractive(!mapInteractive)}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-primary/90 hover:bg-primary text-white font-label text-xs font-semibold shadow-lg backdrop-blur-sm border border-white/20 active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-primary/90 hover:bg-primary text-white font-label text-xs font-semibold shadow-lg backdrop-blur-sm border border-white/20 active:scale-[0.97] transition-[transform,background-color] duration-150 cursor-pointer select-none"
                   >
                     <Compass className="w-3.5 h-3.5 text-accent-amber-deep" />
                     <span>
-                      {mapInteractive ? "Kunci Geser / Zoom" : "Aktifkan Interaksi Peta"}
+                      {mapInteractive
+                        ? "Kunci Geser / Zoom"
+                        : "Aktifkan Interaksi Peta"}
                     </span>
                   </button>
                 </div>
@@ -202,7 +206,7 @@ export function LocationSection() {
                     eventLocation="location_pin"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-white text-xs font-label font-bold transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-container text-white text-xs font-label font-bold transition-[transform,background-color] duration-150 active:scale-[0.97] select-none"
                   >
                     Buka Rute
                   </TrackedLink>

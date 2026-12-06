@@ -11,7 +11,7 @@ interface StaggerContainerProps {
 
 export function StaggerContainer({
   children,
-  staggerDelay = 0.1,
+  staggerDelay = 0.06,
   className = "",
 }: StaggerContainerProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -21,7 +21,7 @@ export function StaggerContainer({
   }
 
   const containerVariants: Variants = {
-    hidden: { opacity: 1 },
+    hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: {
@@ -44,12 +44,12 @@ export function StaggerContainer({
 }
 
 export const staggerItemVariants: Variants = {
-  hidden: { opacity: 1, y: 12 },
+  hidden: { opacity: 0, y: 12 },
   show: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.4,
+      duration: 0.35,
       ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
     },
   },

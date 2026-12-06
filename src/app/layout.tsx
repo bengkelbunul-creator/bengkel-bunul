@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Public_Sans } from "next/font/google";
 import Script from "next/script";
 import { getGaMeasurementId } from "@/lib/analytics";
@@ -41,7 +41,18 @@ const googleVerification =
 
 const siteTitle = "Servis & Reparasi Mobil Malang | Bengkel Mobil Bunul";
 const siteDescription =
-  "Bengkel mobil terpercaya di Kota Malang dengan mekanik tersertifikasi, scanner OBD-2, dan garansi 1.000 KM / 30 Hari. Reservasi cepat via WhatsApp.";
+  "Bengkel mobil terpercaya di Kota Malang dengan teknisi terlatih, scanner OBD-2, dan garansi 1.000 KM / 30 Hari. Reservasi cepat via WhatsApp.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f9fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1E1B4B" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -80,7 +91,7 @@ const jsonLd = {
   "@id": `${siteUrl}/#autorepair`,
   name: BUSINESS_INFO.legalName,
   description:
-    "Bengkel spesialis perbaikan dan servis mobil di Kota Malang dengan mekanik tersertifikasi, scanner OBD-2, dan garansi 1.000 KM / 30 Hari.",
+    "Bengkel spesialis perbaikan dan servis mobil di Kota Malang dengan teknisi terlatih, scanner OBD-2, dan garansi 1.000 KM / 30 Hari.",
   image: `${siteUrl}/images/hero/hero-workshop.webp`,
   logo: `${siteUrl}/images/logo-bengkel-bunul.png`,
   telephone: BUSINESS_INFO.phoneE164,
@@ -138,7 +149,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${plusJakarta.variable} ${inter.variable} ${publicSans.variable}`}>
+    <html
+      lang="id"
+      className={`${plusJakarta.variable} ${inter.variable} ${publicSans.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"

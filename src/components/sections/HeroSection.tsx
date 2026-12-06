@@ -1,180 +1,147 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  Phone,
+  Calendar,
   CheckCircle2,
-  ShieldCheck,
-  Cpu,
-  Star,
+  ClipboardCheck,
   MapPin,
-  Clock,
+  Settings,
+  ShieldCheck,
+  Star,
 } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
 import { BUSINESS_INFO } from "@/lib/site";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 
-interface WorkshopStatus {
-  isOpen: boolean;
-  label: string;
-  schedule: string;
+function WhatsAppGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.406 1.484.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+    </svg>
+  );
 }
 
-const OPEN_HOUR = 8;
-const CLOSE_HOUR = 17;
-
-/**
- * Computes live workshop operational status in Asia/Jakarta (WIB) time.
- * Open every day 08:00 - 17:00 WIB.
- */
-function getWorkshopStatusWIB(date: Date): WorkshopStatus {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Jakarta",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(date);
-
-  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 0);
-  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
-  const totalMinutes = hour * 60 + minute;
-
-  const isOpen =
-    totalMinutes >= OPEN_HOUR * 60 && totalMinutes < CLOSE_HOUR * 60;
-
-  if (isOpen) {
-    return {
-      isOpen: true,
-      label: "Buka Sekarang",
-      schedule: "08:00 - 17:00 WIB",
-    };
-  }
-
-  return {
-    isOpen: false,
-    label: "Sedang Tutup",
-    schedule:
-      totalMinutes < OPEN_HOUR * 60
-        ? "Buka Hari Ini 08:00 WIB"
-        : "Buka Besok 08:00 WIB",
-  };
-}
+const VALUE_PILLARS = [
+  {
+    icon: ShieldCheck,
+    line1: "Teknisi",
+    line2: "Berpengalaman & Terlatih",
+  },
+  {
+    icon: Settings,
+    line1: "Peralatan",
+    line2: "Modern & Lengkap",
+  },
+  {
+    icon: ClipboardCheck,
+    line1: "Proses Rapi &",
+    line2: "Transparan",
+  },
+  {
+    icon: CheckCircle2,
+    line1: "Garansi",
+    line2: "Pekerjaan",
+  },
+] as const;
 
 export function HeroSection() {
   const [heroImgSrc, setHeroImgSrc] = useState(
-    "/images/hero/hero-workshop.webp",
+    "/images/hero/hero-workshop.webp"
   );
   const [hasError, setHasError] = useState(false);
-  const [status, setStatus] = useState<WorkshopStatus | null>(null);
-
-  useEffect(() => {
-    const updateStatus = () => {
-      setStatus(getWorkshopStatusWIB(new Date()));
-    };
-
-    updateStatus();
-    const intervalId = window.setInterval(updateStatus, 60_000);
-    return () => window.clearInterval(intervalId);
-  }, []);
 
   return (
-    <section
-      id="hero"
-      className="relative w-full overflow-hidden bg-surface-container-low pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-16"
-    >
-      {/* Subtle Architectural Depth & Engineering Grid Backdrop */}
+    <section id="hero" className="relative w-full bg-surface">
+      {/* Upper Diagonal Indigo Hero with Full-Bleed Mobile & Masked Desktop Photo */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="bg-secondary hero-bg-gradient relative overflow-hidden pt-16"
+        style={{
+          background:
+            "linear-gradient(135deg, #1e1b4b 0%, #1d1583 55%, #353299 100%)",
+        }}
       >
-        <div
-          className="absolute -top-24 right-0 h-[420px] w-[420px] sm:h-[560px] sm:w-[560px] rounded-full opacity-55 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(29,21,131,0.10) 0%, rgba(249,150,50,0.08) 45%, transparent 72%)",
-          }}
-        />
-        <div
-          className="hidden lg:block absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(29,21,131,0.14) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 80%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 80%)",
-          }}
-        />
-      </div>
+        <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[58%] overflow-hidden">
+          <Image
+            src={heroImgSrc}
+            alt={`Teknisi terlatih memeriksa kendaraan di workshop ${BUSINESS_INFO.legalName}`}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 1023px) 100vw, 58vw"
+            className={`hero-image-mask h-full w-full object-cover object-[32%_40%] sm:object-[38%_42%] lg:object-center lg:opacity-95 ${
+              hasError ? "p-12 object-contain bg-secondary opacity-30" : ""
+            }`}
+            onError={() => {
+              setHasError(true);
+              setHeroImgSrc("/images/logo-bengkel-bunul.png");
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="lg:hidden absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(30,27,75,0.82) 0%, rgba(30,27,75,0.48) 28%, rgba(29,21,131,0.80) 58%, rgba(30,27,75,0.96) 88%, #1E1B4B 100%)",
+            }}
+          />
+        </div>
 
-      <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          {/* Left Column: Headline, Value Prop & Thumb-Friendly CTAs */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5 lg:pr-4">
-            {/* Eyebrow Badge with Local City Anchor */}
-            <div className="flex items-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-border-medium shadow-xs">
-                <MapPin
-                  className="w-3.5 h-3.5 text-accent-amber-deep shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="font-label text-[11px] sm:text-xs uppercase tracking-wider text-on-surface font-extrabold">
-                  Bengkel Mobil Spesialis • Kota Malang
-                </span>
-              </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8 lg:pt-14 lg:pb-28">
+          <div className="relative z-10 max-w-xl">
+            {/* Location & Operational Hours Badge */}
+            <div className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-label text-xs font-bold text-tertiary-fixed backdrop-blur-xs">
+              <MapPin
+                className="h-3.5 w-3.5 text-tertiary-accent shrink-0"
+                aria-hidden="true"
+              />
+              <span>{BUSINESS_INFO.addressLocality}</span>
+              <span className="text-white/40" aria-hidden="true">
+                &bull;
+              </span>
+              <span className="text-white">
+                {BUSINESS_INFO.openingHoursLabel}
+              </span>
             </div>
 
-            {/* Headline & Compact Scannable Subtitle */}
-            <div className="space-y-2.5 sm:space-y-3.5">
-              <h1 className="font-headline text-[26px] sm:text-4xl md:text-[42px] lg:text-[48px] font-extrabold text-on-surface tracking-tight leading-[1.15] text-balance">
-                Servis &amp; Reparasi Mobil Malang{" "}
-                <span
-                  className="text-outline-variant font-bold"
-                  aria-hidden="true"
-                >
-                  |
-                </span>{" "}
-                <span className="text-primary-container font-extrabold sm:inline">
-                  {BUSINESS_INFO.legalName}
-                </span>
-              </h1>
+            {/* Hero Display Headline */}
+            <h1 className="font-headline text-[34px] min-[390px]:text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] leading-[1.15]">
+              Servis Hemat,
+              <br />
+              <span className="mt-2 inline-block rounded-lg bg-tertiary-accent px-3.5 py-1 sm:px-4 text-secondary shadow-lg shadow-tertiary-accent/20">
+                Mobil Sehat.
+              </span>
+            </h1>
 
-              <p className="font-body text-sm sm:text-base lg:text-[17px] text-on-surface-variant max-w-xl leading-relaxed text-pretty">
-                Perbaikan dan perawatan mobil standar presisi pabrikan oleh
-                mekanik tersertifikasi dengan scanner diagnostik OBD-2 di{" "}
-                {BUSINESS_INFO.legalName}. Estimasi biaya tertulis di awal
-                sebelum baut pertama dibuka.
-              </p>
-            </div>
+            {/* Value Proposition Subtitle */}
+            <p className="mt-5 font-body text-[15px] text-slate-200 sm:text-lg leading-relaxed max-w-lg text-pretty">
+              Perawatan dan perbaikan mobil oleh 13 teknisi terlatih dengan
+              scanner diagnostik OBD-2 di{" "}
+              <strong className="font-semibold text-white">
+                {BUSINESS_INFO.legalName}
+              </strong>
+              . Estimasi biaya tertulis di awal sebelum pengerjaan.
+            </p>
 
-            {/* CTA Group: Full-width Primary + 2-Column Secondary/Phone on Mobile */}
-            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 pt-1">
+            {/* Dual CTAs (stacked full-width on < sm, inline row on sm+) */}
+            <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <Link
                 href="#reservasi"
                 onClick={(e) => smoothScrollTo("reservasi", e)}
-                className="col-span-2 sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-white font-label text-sm font-bold px-5 sm:px-6 py-3 rounded-xl transition-all duration-200 ease-industrial hover:scale-[1.01] shadow-md group cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full bg-tertiary-accent hover:bg-tertiary-fixed-dim px-6 py-3.5 font-label text-sm sm:text-base font-bold text-secondary shadow-xl shadow-tertiary-accent/25 transition-[transform,background-color,box-shadow] duration-150 ease-industrial active:scale-[0.97] whitespace-nowrap group"
               >
+                <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>Reservasi Jadwal Servis</span>
-                <ArrowRight
-                  className="w-4 h-4 arrow-nudge shrink-0"
-                  aria-hidden="true"
-                />
-              </Link>
-
-              <Link
-                href="#layanan"
-                onClick={(e) => smoothScrollTo("layanan", e)}
-                className="col-span-1 sm:w-auto min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-white hover:bg-surface-container text-primary font-label text-xs sm:text-sm font-bold px-2.5 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-border-medium hover:border-primary transition-all duration-200 ease-industrial group cursor-pointer whitespace-nowrap"
-              >
-                <span>Lihat Layanan</span>
-                <ArrowRight
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 arrow-nudge shrink-0"
-                  aria-hidden="true"
-                />
+                <span aria-hidden="true" className="arrow-nudge inline-block">
+                  &rarr;
+                </span>
               </Link>
 
               <TrackedLink
@@ -182,178 +149,75 @@ export function HeroSection() {
                 eventName="phone_click"
                 eventLocation="hero"
                 aria-label={`Telepon ${BUSINESS_INFO.legalName} di ${BUSINESS_INFO.phoneDisplay}`}
-                className="col-span-1 sm:w-auto min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-white hover:bg-surface-container text-on-surface font-label text-xs sm:text-sm font-semibold transition-colors border border-border-medium sm:border-border-light hover:border-whatsapp-green whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/75 bg-secondary/45 hover:bg-white/15 px-5 py-3.5 font-label text-sm sm:text-base font-semibold text-white backdrop-blur-sm transition-[transform,background-color] duration-150 active:scale-[0.97] whitespace-nowrap"
               >
-                <Phone
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-whatsapp-green shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{BUSINESS_INFO.phoneDisplay}</span>
+                <WhatsAppGlyph className="h-4 w-4 fill-current text-tertiary-accent shrink-0" />
+                <span className="tabular-nums">
+                  {BUSINESS_INFO.phoneDisplay}
+                </span>
               </TrackedLink>
             </div>
 
-            {/* Trust Highlights */}
-            <ul className="pt-3 sm:pt-4 border-t border-border-light flex flex-wrap items-center gap-y-1.5 gap-x-3 sm:gap-x-4 text-on-surface-variant font-body text-xs sm:text-sm">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-status-success shrink-0"
+            {/* Compact Google Rating & Warranty Telemetry Pill */}
+            <Link
+              href="#testimoni"
+              onClick={(e) => smoothScrollTo("testimoni", e)}
+              className="mt-6 inline-flex flex-wrap items-center gap-2.5 sm:gap-3 rounded-xl border border-white/15 bg-secondary/70 px-3.5 sm:px-4 py-2 text-xs text-white/90 backdrop-blur-sm hover:border-tertiary-accent/60 transition-colors"
+            >
+              <span className="inline-flex items-center gap-1 font-headline font-extrabold text-white tabular-nums">
+                <Star
+                  className="h-3.5 w-3.5 fill-tertiary-accent text-tertiary-accent"
                   aria-hidden="true"
                 />
-                <span>13 Teknisi Bersertifikasi</span>
-              </li>
-              <li className="text-outline hidden sm:inline" aria-hidden="true">
-                •
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ShieldCheck
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-status-success shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Estimasi Transparan di Awal</span>
-              </li>
-              <li className="text-outline hidden sm:inline" aria-hidden="true">
-                •
-              </li>
-              <li className="flex items-center gap-1.5">
-                <Cpu
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-status-success shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Diagnostik OBD-2 Digital</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Right Column: LCP Hero Workshop Visual & Live WIB Status Card */}
-          <div className="lg:col-span-5 relative w-full">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[460px] xl:h-[480px] rounded-2xl overflow-hidden border border-border-light shadow-xl bg-surface-container group">
-              <Image
-                src={heroImgSrc}
-                alt="Mekanik profesional sedang memeriksa mesin mobil di workshop modern Bengkel Mobil Bunul"
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className={`object-cover object-[35%_center] transition-transform duration-500 ease-industrial group-hover:scale-105 ${
-                  hasError
-                    ? "p-8 object-contain bg-surface-container-high opacity-85"
-                    : ""
-                }`}
-                onError={() => {
-                  setHasError(true);
-                  setHeroImgSrc("/images/logo-bengkel-bunul.png");
-                }}
-              />
-              <div
+                4.9/5
+              </span>
+              <span className="text-white/40" aria-hidden="true">
+                |
+              </span>
+              <span>500+ Ulasan Google</span>
+              <span
+                className="hidden sm:inline text-white/40"
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/10 to-transparent pointer-events-none"
-              />
-
-              {/* Responsive Floating Status Card */}
-              <div className="absolute bottom-2.5 inset-x-2.5 sm:bottom-4 sm:inset-x-4 bg-white/95 backdrop-blur-md p-2.5 sm:p-4 rounded-xl border border-border-light shadow-lg flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-col min-w-0">
-                  <span className="font-headline text-xs sm:text-sm font-bold text-primary leading-tight truncate">
-                    Bengkel Mobil Bunul
-                  </span>
-                  <span className="font-body text-[11px] sm:text-xs font-medium text-on-surface-variant mt-0.5 truncate">
-                    Bunulrejo, Kota Malang
-                  </span>
-                </div>
-
-                {status === null ? (
-                  <div className="inline-flex items-center gap-1.5 font-label text-[11px] sm:text-xs font-bold bg-surface-container text-on-surface-variant px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0">
-                    <Clock
-                      className="w-3.5 h-3.5 text-primary shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Setiap Hari • 08:00 - 17:00 WIB</span>
-                  </div>
-                ) : status.isOpen ? (
-                  <div
-                    className="inline-flex items-center gap-1.5 sm:gap-2 font-label text-[11px] sm:text-xs font-bold bg-status-success/15 text-status-success px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0"
-                    aria-live="polite"
-                  >
-                    <span
-                      className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-status-success animate-status-pulse shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {status.label} • {status.schedule}
-                    </span>
-                  </div>
-                ) : (
-                  <div
-                    className="inline-flex items-center gap-1.5 sm:gap-2 font-label text-[11px] sm:text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0"
-                    aria-live="polite"
-                  >
-                    <Clock
-                      className="w-3.5 h-3.5 text-on-tertiary-container shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {status.label} • {status.schedule}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
+              >
+                |
+              </span>
+              <span className="basis-full sm:basis-auto">
+                Garansi 30 Hari / 1.000 KM
+              </span>
+            </Link>
           </div>
         </div>
 
-        {/* 4 Stats Cards Bar */}
-        <div className="mt-8 sm:mt-10 lg:mt-12 p-4 sm:p-5 lg:p-6 rounded-2xl bg-white border border-border-light shadow-sm grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:divide-x md:divide-border-light">
-          <div className="flex flex-col items-center text-center p-1 sm:p-2">
-            <div className="font-headline text-2xl sm:text-3xl lg:text-[34px] text-primary font-extrabold flex items-center leading-none">
-              <span>10</span>
-              <span className="text-accent-amber-deep">+</span>
-            </div>
-            <span className="font-label text-xs sm:text-sm text-on-surface-variant font-medium mt-1.5">
-              Tahun Pengalaman
-            </span>
-          </div>
+        {/* Subtle Bottom Curve Divider */}
+        <div className="h-8 sm:h-10 w-full bg-surface rounded-t-[2rem] sm:rounded-t-[2.5rem] relative z-10" />
+      </div>
 
-          <Link
-            href="#testimoni"
-            onClick={(e) => smoothScrollTo("testimoni", e)}
-            className="flex flex-col items-center text-center p-1 sm:p-2 rounded-xl hover:bg-surface-container-low/70 transition-colors cursor-pointer group"
-          >
-            <div className="font-headline text-2xl sm:text-3xl lg:text-[34px] text-primary font-extrabold flex items-center gap-1 leading-none">
-              <span>4.9</span>
-              <span className="text-accent-amber-deep text-lg sm:text-xl font-bold">
-                / 5.0
-              </span>
-            </div>
-            <span className="font-label text-xs sm:text-sm text-on-surface-variant group-hover:text-primary font-medium mt-1.5 flex items-center gap-1 justify-center transition-colors">
-              <Star
-                className="w-3.5 h-3.5 fill-accent-amber-deep text-accent-amber-deep shrink-0"
-                aria-hidden="true"
-              />
-              <span>500+ Ulasan Google</span>
-            </span>
-          </Link>
-
-          <div className="flex flex-col items-center text-center p-1 sm:p-2">
-            <div className="font-headline text-2xl sm:text-3xl lg:text-[34px] text-primary font-extrabold flex items-center leading-none">
-              <span>100</span>
-              <span className="text-accent-amber-deep">%</span>
-            </div>
-            <span className="font-label text-xs sm:text-sm text-on-surface-variant font-medium mt-1.5">
-              Suku Cadang Original
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center text-center p-1 sm:p-2">
-            <div className="font-headline text-2xl sm:text-3xl lg:text-[34px] text-primary font-extrabold flex items-center gap-1.5 leading-none">
-              <ShieldCheck
-                className="w-5 h-5 sm:w-6 sm:h-6 text-status-success shrink-0"
-                aria-hidden="true"
-              />
-              <span>30 Hari</span>
-            </div>
-            <span className="font-label text-xs sm:text-sm text-on-surface-variant font-medium mt-1.5">
-              Garansi Servis / 1.000 KM
-            </span>
-          </div>
+      {/* Floating Value Propositions Bar */}
+      <div className="relative z-20 mx-auto -mt-12 sm:-mt-16 max-w-6xl px-4 sm:px-6 lg:px-8 pb-4">
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-4 rounded-2xl border border-border-light bg-surface-container-lowest p-3.5 sm:p-5 shadow-xl shadow-secondary/10 lg:grid-cols-4 lg:rounded-full lg:px-8 lg:py-4">
+          {VALUE_PILLARS.map((item, idx) => {
+            const Icon = item.icon;
+            const hasBorderRight = idx < VALUE_PILLARS.length - 1;
+            return (
+              <div
+                key={item.line1}
+                className={`flex items-center gap-2.5 sm:gap-3 ${
+                  hasBorderRight
+                    ? "lg:border-r lg:border-border-light lg:pr-4"
+                    : ""
+                }`}
+              >
+                <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-primary-container/10 text-primary-container">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                </div>
+                <span className="font-label text-[11px] min-[390px]:text-xs sm:text-sm font-semibold text-secondary leading-snug">
+                  {item.line1}
+                  <br />
+                  {item.line2}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
