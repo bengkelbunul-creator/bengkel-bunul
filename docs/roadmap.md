@@ -2,30 +2,29 @@
 
 Dokumen ini mencatat posisi rilis **Bengkel Mobil Bunul** saat ini, langkah menuju _go-live_ domain resmi, serta rencana pengembangan pasca-rilis. Untuk prosedur teknis cutover Netlify/GA4/GSC, lihat [deployment-runbook.md](deployment-runbook.md).
 
-## 1. Status Saat Ini (Staging Terverifikasi)
+## 1. Status Saat Ini (Live — 19 Desember 2026)
 
-- **Hosting & Repo:** Aplikasi Next.js 16 berjalan di **Netlify** (`https://bengkel-bunul.netlify.app/`) terhubung ke `bengkelbunul-creator/bengkel-bunul` (`main`).
-- **Proteksi Staging:** Search engine diblokir melalui `robots.txt` (`Disallow: /`), `<meta name="robots" content="noindex, nofollow">`, dan header `X-Robots-Tag: noindex, nofollow` pada host `*.netlify.app`.
-- **Telemetri & Guardrail:** GA4 (`reservation_submit`, `whatsapp_click`, `phone_click`, `maps_click`) aktif dan terverifikasi mengirim `g/collect`; security headers, GitHub Actions CI (`typecheck`, `test`, `lint`, `build`), serta Husky `pre-commit` sudah berjalan.
+- **Domain & SSL Produksi:** Live di **`https://bengkelbunul.co.id`** (DNS Rumahweb: `@` → `75.2.60.5`, `www` → `bengkel-bunul.netlify.app` dengan `301` redirect ke root; SSL Let's Encrypt & HSTS aktif).
+- **Hosting & Repo:** Aplikasi Next.js 16 berjalan di **Netlify** (`bengkel-bunul.netlify.app`) terhubung ke `bengkelbunul-creator/bengkel-bunul` (`main`).
+- **SEO & Proteksi Preview:** Produksi sudah terindeks (`robots.txt` `Allow: /` + `Sitemap: https://bengkelbunul.co.id/sitemap.xml`, `<meta name="robots" content="index, follow">`, `canonical`, verifikasi **Google Search Console** aktif, dan `sitemap.xml` sudah disubmit). Host `*.netlify.app` dan _Deploy Preview_ tetap diblokir via header `X-Robots-Tag: noindex, nofollow`.
+- **Telemetri & Guardrail:** GA4 (`G-H0FS5TL3SL`, Web Stream URL sudah diperbarui ke `https://bengkelbunul.co.id`) melacak `reservation_submit`, `whatsapp_click`, `phone_click`, dan `maps_click`; security headers, GitHub Actions CI (`typecheck`, `test`, `lint`, `build`), serta Husky `pre-commit` aktif.
 
-## 2. Langkah Selanjutnya (Menuju Live Fase 1)
+## 2. Langkah Selanjutnya (Pasca-Launch Fase 1)
 
-### A. Persiapan Non-Teknis & Konten Final
+### A. Status Cutover (Selesai — 19 Desember 2026)
 
-1. **Akuisisi Domain `bengkelbunul.co.id`:** Siapkan dokumen legal usaha (NIB/SIUP/KTP sesuai ketentuan PANDI) dan beli domain melalui registrar pilihan.
-2. **Audit Konten Bisnis:** Pastikan foto **Workshop**, daftar 9 **Layanan Spesialis**, jadwal operasional, **Ulasan Google**, video **Portofolio Digital**, dan nomor WhatsApp admin (`0851-0020-7777`) sudah final dari pemilik.
+- [x] Domain `bengkelbunul.co.id` dibeli di Rumahweb dan dihubungkan ke Netlify (`Primary`) dengan redirect `www` → root dan SSL aktif.
+- [x] Environment variables produksi (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) diaktifkan dan di-redeploy.
+- [x] Indexing produksi diverifikasi (`Allow: /`, `index, follow`, tanpa `X-Robots-Tag`). _(Bug validasi `DEPLOY_PRIME_URL` pada Netlify produksi sudah diperbaiki pada commit `364ca29`.)_
+- [x] Google Search Console terverifikasi, `sitemap.xml` disubmit, dan GA4 Web Stream URL diperbarui ke `https://bengkelbunul.co.id`.
 
-### B. Cutover Produksi (Tahap 4–6)
-
-1. Jalankan checklist cutover di [deployment-runbook.md](deployment-runbook.md#3-cutover-checklist-bengkelbunulcoid) (pasang `bengkelbunul.co.id` + `www` redirect di Netlify, verifikasi HTML tag Google Search Console, aktifkan `NEXT_PUBLIC_SITE_URL=https://bengkelbunul.co.id` + redeploy, lalu submit `sitemap.xml` dan perbarui Stream URL GA4).
-2. Hapus skrip sementara wizard deploy di folder `scratch/` setelah Tahap 6 selesai.
-
-### C. Evaluasi Pasca-Launch (Minggu 1–4)
+### B. Evaluasi Pasca-Launch (Minggu 1–4)
 
 Pantau target metrik Fase 1 (sesuai [prd-fase-1.md](../prd-fase-1.md)):
 
 - **Performa & Teknis:** Lighthouse Performance ≥ 90, LCP < 2.5 detik, dan 0 error _Mobile Usability_ / _Indexing_ di Google Search Console.
 - **Konversi GA4:** Evaluasi event `reservation_submit`, `whatsapp_click`, `phone_click`, dan `maps_click` (target ≥ 5% konversi ke WhatsApp, _bounce rate_ < 50%, rata-rata durasi > 2 menit).
+- **Audit Konten Berkala:** Pastikan foto **Workshop**, daftar 9 **Layanan Spesialis**, jadwal operasional, **Ulasan Google**, video **Portofolio Digital**, dan nomor WhatsApp admin (`0851-0020-7777`) selalu mutakhir sesuai konfirmasi pemilik.
 
 ## 3. Rencana Pengembangan ke Depan (Fase 2+)
 
