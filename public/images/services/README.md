@@ -5,6 +5,7 @@ Folder ini menyimpan seluruh aset gambar untuk katalog layanan di website **Beng
 ---
 
 ## 📸 Spesifikasi Foto Rekomendasi
+
 Untuk menjaga tampilan website tetap profesional, tajam, dan cepat saat diakses pelanggan, gunakan acuan spesifikasi berikut:
 
 - **Format File**: `.webp`
@@ -18,17 +19,17 @@ Untuk menjaga tampilan website tetap profesional, tajam, dan cepat saat diakses 
 
 Setiap foto layanan harus diberi nama sesuai dengan slug berikut:
 
-| Nama File | Layanan Terkait | Deskripsi Konten Foto yang Disarankan |
-|---|---|---|
-| `kelistrikan.webp` | Servis Kelistrikan & Aki | Pemeriksaan aki, alternator, scanner kelistrikan |
-| `rem.webp` | Sistem Rem & ABS | Kampas rem, piringan cakram, bubut rem, kuras minyak |
-| `mesin.webp` | Engine Tune-Up Plus | Ruang mesin, carbon clean, pembersihan intake/injektor |
-| `ac.webp` | AC Mobil & Flushing | Mesin flushing freon AC, kompresor, suhu kisi-kisi AC |
-| `kaki-kaki.webp` | Kaki-kaki & Suspensi | Mesin spooring 3D, balancing, shockbreaker, tie-rod |
-| `transmisi.webp` | Transmisi Otomatis & Manual | Penggantian/kuras oli matik ATF, kopling, gearbox |
-| `pendingin.webp` | Sistem Pendingin & Radiator | Kuras radiator coolant, water pump, kipas radiator |
-| `berkala.webp` | Perawatan Servis Berkala | Penggantian oli mesin OEM & filter oli, 40 titik cek |
-| `body-repair.webp` | Body Repair & Cat Panel | Pengecatan oven bodi, perbaikan panel bodi penyok (PDR) |
+| Nama File          | Layanan Terkait             | Deskripsi Konten Foto yang Disarankan                   |
+| ------------------ | --------------------------- | ------------------------------------------------------- |
+| `kelistrikan.webp` | Servis Kelistrikan & Aki    | Pemeriksaan aki, alternator, scanner kelistrikan        |
+| `rem.webp`         | Sistem Rem & ABS            | Kampas rem, piringan cakram, bubut rem, kuras minyak    |
+| `mesin.webp`       | Engine Tune-Up Plus         | Ruang mesin, carbon clean, pembersihan intake/injektor  |
+| `ac.webp`          | AC Mobil & Flushing         | Mesin flushing freon AC, kompresor, suhu kisi-kisi AC   |
+| `kaki-kaki.webp`   | Kaki-kaki & Suspensi        | Mesin spooring 3D, balancing, shockbreaker, tie-rod     |
+| `transmisi.webp`   | Transmisi Otomatis & Manual | Penggantian/kuras oli matik ATF, kopling, gearbox       |
+| `pendingin.webp`   | Sistem Pendingin & Radiator | Kuras radiator coolant, water pump, kipas radiator      |
+| `berkala.webp`     | Perawatan Servis Berkala    | Penggantian oli mesin OEM & filter oli, 40 titik cek    |
+| `body-repair.webp` | Body Repair & Cat Panel     | Pengecatan oven bodi, perbaikan panel bodi penyok (PDR) |
 
 ---
 
@@ -36,11 +37,23 @@ Setiap foto layanan harus diberi nama sesuai dengan slug berikut:
 
 Anda **tidak perlu mengompresi gambar satu per satu secara manual**. Proyek ini sudah dilengkapi skrip kompresi otomatis berbasis library industri `sharp`.
 
-### Metode 1: Lewat Folder `raw` (Paling Praktis)
+### Metode 1: Dari Folder Luar (Rekomendasi)
+
+Simpan foto mentah di luar repository agar tidak memenuhi ukuran git, lalu arahkan argumen path foldernya ke `scripts/optimize-images.mjs`:
+
+```bash
+node scripts/optimize-images.mjs services "D:\Foto-Bengkel\services"
+```
+
+Skrip akan memproses foto dari folder tersebut dan menyimpannya langsung ke `public/images/services/`.
+
+### Metode 2: Lewat Folder `raw`
+
 1. Letakkan foto mentah dari HP atau kamera Anda ke dalam folder:
    ```
    public/images/services/raw/
    ```
+   _(Folder `raw/` sudah diabaikan di `.gitignore`, tetap disarankan dibersihkan setelah selesai)._
 2. Beri nama file foto tersebut mendekati nama layanannya (contoh: `kelistrikan.jpg`, `rem.png`, `mesin.jpeg`, atau `foto-ac.jpg`).
 3. Buka terminal di folder proyek dan jalankan:
    ```bash
@@ -52,10 +65,3 @@ Anda **tidak perlu mengompresi gambar satu per satu secara manual**. Proyek ini 
    - Menghapus metadata kamera EXIF yang berat.
    - Menyimpan hasil kompresi langsung ke `public/images/services/`.
    - Menampilkan persentase penghematan ukuran file di terminal (biasanya hemat >90%).
-
-### Metode 2: Kompresi Langsung dari Folder Luar
-Jika foto Anda masih berada di folder lain di komputer (misalnya Desktop), Anda bisa langsung mengarahkan path foldernya:
-```bash
-node scripts/optimize-service-images.js "C:\Users\Wissenchaften\Desktop\Pilihan Gambar Web\Pilihan Gambar Web\jpeg"
-```
-Skrip akan memproses foto dari folder tersebut dan menyimpannya langsung ke `public/images/services/`.

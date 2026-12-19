@@ -174,13 +174,7 @@ export function Navbar() {
               >
                 {BUSINESS_INFO.shortName}
               </span>
-              <span
-                className={`font-label text-[9px] sm:text-[10px] uppercase tracking-widest font-bold mt-1 truncate transition-colors duration-200 ${
-                  isScrolled
-                    ? "text-on-tertiary-fixed-variant"
-                    : "text-tertiary-accent"
-                }`}
-              >
+              <span className="font-label text-[9px] sm:text-[10px] uppercase tracking-widest font-bold mt-1 truncate text-tertiary-accent">
                 Spesialis Servis &amp; Reparasi
               </span>
             </div>

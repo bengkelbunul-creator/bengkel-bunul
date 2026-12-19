@@ -32,15 +32,60 @@ const SECTION_CONFIGS = {
       ];
       if (standardSlugs.includes(base)) return `${base}.webp`;
 
-      if (base.includes("kaki") || base.includes("suspens") || base.includes("spooring")) return "kaki-kaki.webp";
-      if (base.includes("kelistrik") || base.includes("battery") || (base.includes("aki") && !base.includes("kaki"))) return "kelistrikan.webp";
-      if (base.includes("rem") || base.includes("brake") || base.includes("abs")) return "rem.webp";
-      if (base.includes("mesin") || base.includes("tune") || base.includes("engine")) return "mesin.webp";
-      if (base.includes("ac") || base.includes("freon") || base.includes("flushing")) return "ac.webp";
-      if (base.includes("transmisi") || base.includes("matik") || base.includes("gearbox")) return "transmisi.webp";
-      if (base.includes("radiator") || base.includes("pendingin") || base.includes("coolant")) return "pendingin.webp";
-      if (base.includes("berkala") || base.includes("maintenance") || base.includes("oli")) return "berkala.webp";
-      if (base.includes("body") || base.includes("cat") || base.includes("repair")) return "body-repair.webp";
+      if (
+        base.includes("kaki") ||
+        base.includes("suspens") ||
+        base.includes("spooring")
+      )
+        return "kaki-kaki.webp";
+      if (
+        base.includes("kelistrik") ||
+        base.includes("battery") ||
+        (base.includes("aki") && !base.includes("kaki"))
+      )
+        return "kelistrikan.webp";
+      if (
+        base.includes("rem") ||
+        base.includes("brake") ||
+        base.includes("abs")
+      )
+        return "rem.webp";
+      if (
+        base.includes("mesin") ||
+        base.includes("tune") ||
+        base.includes("engine")
+      )
+        return "mesin.webp";
+      if (
+        base.includes("ac") ||
+        base.includes("freon") ||
+        base.includes("flushing")
+      )
+        return "ac.webp";
+      if (
+        base.includes("transmisi") ||
+        base.includes("matik") ||
+        base.includes("gearbox")
+      )
+        return "transmisi.webp";
+      if (
+        base.includes("radiator") ||
+        base.includes("pendingin") ||
+        base.includes("coolant")
+      )
+        return "pendingin.webp";
+      if (
+        base.includes("berkala") ||
+        base.includes("maintenance") ||
+        base.includes("oli")
+      )
+        return "berkala.webp";
+      if (
+        base.includes("body") ||
+        base.includes("cat") ||
+        base.includes("repair")
+      )
+        return "body-repair.webp";
       return `${base.replace(/[^a-z0-9_-]/g, "-")}.webp`;
     },
   },
@@ -48,8 +93,9 @@ const SECTION_CONFIGS = {
     name: "Hero Section",
     inputDir: path.join(process.cwd(), "public", "images", "hero", "raw"),
     outputDir: path.join(process.cwd(), "public", "images", "hero"),
-    defaultWidth: 1200,
-    defaultHeight: 800,
+    defaultWidth: 1920,
+    defaultHeight: 1280,
+    quality: 90,
     resolveTarget: (_filename) => "hero-workshop.webp",
   },
   about: {
@@ -60,10 +106,19 @@ const SECTION_CONFIGS = {
     defaultHeight: 500,
     resolveTarget: (filename) => {
       const base = path.parse(filename).name.toLowerCase().trim();
-      if (base.includes("inspect") || base.includes("balance") || base.includes("kaki") || base.includes("roda")) {
-        return { target: "about-inspection.webp", width: 600, height: 800 };
+      if (
+        base.includes("inspect") ||
+        base.includes("balance") ||
+        base.includes("kaki") ||
+        base.includes("roda")
+      ) {
+        return { target: "about-inspection.webp", width: 1200, height: 675 };
       }
-      if (base.includes("scan") || base.includes("obd") || base.includes("laptop")) {
+      if (
+        base.includes("scan") ||
+        base.includes("obd") ||
+        base.includes("laptop")
+      ) {
         return { target: "about-scanner.webp", width: 800, height: 500 };
       }
       return { target: "about-engine.webp", width: 800, height: 500 };
@@ -75,7 +130,9 @@ async function processSection(key, customInputDir) {
   const conf = SECTION_CONFIGS[key];
   if (!conf) return;
 
-  const inputDir = customInputDir ? path.resolve(customInputDir) : conf.inputDir;
+  const inputDir = customInputDir
+    ? path.resolve(customInputDir)
+    : conf.inputDir;
   const outputDir = conf.outputDir;
 
   if (!fs.existsSync(inputDir)) {
@@ -106,9 +163,16 @@ async function processSection(key, customInputDir) {
     const inputPath = path.join(inputDir, file);
     const resolved = conf.resolveTarget(file);
 
-    const targetFileName = typeof resolved === "string" ? resolved : resolved.target;
-    const targetWidth = typeof resolved === "object" && resolved.width ? resolved.width : conf.defaultWidth;
-    const targetHeight = typeof resolved === "object" && resolved.height ? resolved.height : conf.defaultHeight;
+    const targetFileName =
+      typeof resolved === "string" ? resolved : resolved.target;
+    const targetWidth =
+      typeof resolved === "object" && resolved.width
+        ? resolved.width
+        : conf.defaultWidth;
+    const targetHeight =
+      typeof resolved === "object" && resolved.height
+        ? resolved.height
+        : conf.defaultHeight;
 
     const outputPath = path.join(outputDir, targetFileName);
 
@@ -116,14 +180,39 @@ async function processSection(key, customInputDir) {
       const statBefore = fs.statSync(inputPath);
       totalBefore += statBefore.size;
 
-      await sharp(inputPath)
+      const targetQuality = conf.quality ?? 82;
+      const meta = await sharp(inputPath).metadata();
+      const isSwapped =
+        (meta.orientation ?? 1) >= 5 && (meta.orientation ?? 1) <= 8;
+      const srcWidth = isSwapped ? meta.height : meta.width;
+      const srcHeight = isSwapped ? meta.width : meta.height;
+
+      let outWidth = targetWidth;
+      let outHeight = targetHeight;
+      if (srcWidth > 0 && srcHeight > 0) {
+        const scale = Math.min(
+          1,
+          srcWidth / targetWidth,
+          srcHeight / targetHeight
+        );
+        outWidth = Math.min(
+          srcWidth,
+          Math.max(1, Math.round(targetWidth * scale))
+        );
+        outHeight = Math.min(
+          srcHeight,
+          Math.max(1, Math.round(targetHeight * scale))
+        );
+      }
+
+      const outputInfo = await sharp(inputPath)
         .rotate()
-        .resize(targetWidth, targetHeight, {
+        .resize(outWidth, outHeight, {
           fit: "cover",
           position: "center",
         })
         .webp({
-          quality: 82,
+          quality: targetQuality,
           effort: 6,
           smartSubsample: true,
         })
@@ -134,7 +223,7 @@ async function processSection(key, customInputDir) {
       const saved = ((1 - statAfter.size / statBefore.size) * 100).toFixed(1);
 
       console.log(
-        `   ✅ [${file}] -> [${targetFileName}] (${targetWidth}x${targetHeight}) | ${formatBytes(
+        `   ✅ [${file}] -> [${targetFileName}] (${outputInfo.width}x${outputInfo.height}) | ${formatBytes(
           statBefore.size
         )} -> ${formatBytes(statAfter.size)} (hemat ${saved}%)`
       );
@@ -167,7 +256,9 @@ async function run() {
     await processSection(sectionArg, customPathArg);
   } else {
     console.log(`⚠️ Section '${sectionArg}' tidak dikenal.`);
-    console.log("Pilihan yang tersedia: 'services', 'hero', 'about', atau 'all'");
+    console.log(
+      "Pilihan yang tersedia: 'services', 'hero', 'about', atau 'all'"
+    );
   }
 
   console.log("\n==================================================");

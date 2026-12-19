@@ -56,12 +56,13 @@ export function HeroSection() {
         <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[58%] overflow-hidden">
           <FallbackImage
             src="/images/hero/hero-workshop.webp"
-            alt={`Teknisi terlatih memeriksa kendaraan di workshop ${BUSINESS_INFO.legalName}`}
+            alt={`Teknisi terlatih menjelaskan hasil scanner OBD-2 kepada pelanggan di workshop ${BUSINESS_INFO.legalName}`}
             fill
+            quality={90}
             loading="eager"
             fetchPriority="high"
-            sizes="(max-width: 1023px) 100vw, 58vw"
-            className="hero-image-mask h-full w-full object-cover object-[32%_40%] sm:object-[38%_42%] lg:object-center lg:opacity-95"
+            sizes="(max-width: 1023px) 100vw, (max-width: 1810px) 1050px, 58vw"
+            className="hero-image-mask h-full w-full object-cover object-[66%_45%] sm:object-[64%_42%] lg:object-[60%_28%] lg:opacity-95"
             fallbackClassName="p-12 object-contain bg-secondary opacity-30"
           />
           <div
