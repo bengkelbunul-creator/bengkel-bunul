@@ -4,7 +4,7 @@ status: accepted
 
 # Netlify Hosting, Pre-Domain Staging Guard, and Launch Telemetry
 
-Untuk fase peluncuran website komersial **Bengkel Mobil Bunul**, target hosting dipindahkan dari Vercel ke **Netlify** (Starter/Free plan yang mengizinkan penggunaan komersial secara resmi tanpa biaya bulanan) dengan alur GitHub (`main` → *Production*, PR → *Deploy Preview*), menggantikan ADR-0002.
+Untuk fase peluncuran website komersial **Bengkel Mobil Bunul**, target hosting dipindahkan dari Vercel ke **Netlify** (Starter/Free plan yang mengizinkan penggunaan komersial secara resmi tanpa biaya bulanan) dengan alur GitHub (`main` → _Production_, PR → _Deploy Preview_), menggantikan ADR-0002.
 
 ## Considered Options
 
@@ -14,5 +14,5 @@ Untuk fase peluncuran website komersial **Bengkel Mobil Bunul**, target hosting 
 
 ## Consequences
 
-- Selama domain `bengkelbunul.co.id` masih disiapkan dan deploy berjalan di `*.netlify.app` (atau *Deploy Preview*), `robots.ts` dan metadata `robots` memblokir indexing (`Disallow: /`, `noindex, nofollow`), ditambah header `X-Robots-Tag: noindex, nofollow` untuk host `*.netlify.app` di `next.config.ts`. Indexing hanya aktif ketika Netlify `CONTEXT=production`, `URL` & `DEPLOY_PRIME_URL` (bila ada) mengarah ke `https://bengkelbunul.co.id`, dan `NEXT_PUBLIC_SITE_URL=https://bengkelbunul.co.id`.
-- Pelacakan konversi **GA4** (`NEXT_PUBLIC_GA_MEASUREMENT_ID`), verifikasi **Google Search Console** (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), *security headers*, dan CI check (`npm test`, `npm run lint`, `npm run build`) tetap dipertahankan.
+- Selama domain `bengkelbunul.co.id` masih disiapkan dan deploy berjalan di `*.netlify.app` (atau _Deploy Preview_), `robots.ts` dan metadata `robots` memblokir indexing (`Disallow: /`, `noindex, nofollow`), ditambah header `X-Robots-Tag: noindex, nofollow` untuk host `*.netlify.app` di `next.config.ts`. Indexing hanya aktif ketika Netlify `CONTEXT=production`, `URL` (bila ada) mengarah ke `https://bengkelbunul.co.id`, dan `NEXT_PUBLIC_SITE_URL=https://bengkelbunul.co.id`. (`DEPLOY_PRIME_URL` tidak dicek karena Netlify tetap mengisinya dengan subdomain deploy `*.netlify.app` bahkan pada build produksi.)
+- Pelacakan konversi **GA4** (`NEXT_PUBLIC_GA_MEASUREMENT_ID`), verifikasi **Google Search Console** (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), _security headers_, dan CI check (`npm test`, `npm run lint`, `npm run build`) tetap dipertahankan.

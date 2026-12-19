@@ -33,7 +33,9 @@ test("isIndexingAllowed returns false when Netlify production still uses netlify
     }),
     false
   );
+});
 
+test("isIndexingAllowed returns true on canonical Netlify production even when DEPLOY_PRIME_URL uses netlify.app", () => {
   assert.equal(
     isIndexingAllowed({
       NODE_ENV: "production",
@@ -42,7 +44,7 @@ test("isIndexingAllowed returns false when Netlify production still uses netlify
       DEPLOY_PRIME_URL: "https://main--bengkel-bunul.netlify.app",
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
     }),
-    false
+    true
   );
 });
 

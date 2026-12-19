@@ -37,11 +37,9 @@ export function isIndexingAllowed(env: SiteEnv = process.env): boolean {
 
   if (!isCanonicalRootUrl(env.NEXT_PUBLIC_SITE_URL)) return false;
 
-  // On Netlify, URL and DEPLOY_PRIME_URL remain *.netlify.app until the custom domain is attached.
+  // On Netlify, URL stays *.netlify.app until the custom domain is attached.
+  // DEPLOY_PRIME_URL always uses the deploy-specific *.netlify.app subdomain even in production.
   if (env.URL?.trim() && !isCanonicalRootUrl(env.URL)) return false;
-  if (env.DEPLOY_PRIME_URL?.trim() && !isCanonicalRootUrl(env.DEPLOY_PRIME_URL)) {
-    return false;
-  }
 
   return true;
 }
@@ -101,7 +99,11 @@ function resolveEnvUrl(
  * Returns the validated canonical production base URL without trailing slash.
  */
 export function getSiteUrl(): string {
-  return resolveEnvUrl(process.env.NEXT_PUBLIC_SITE_URL, DEFAULT_SITE_URL, true);
+  return resolveEnvUrl(
+    process.env.NEXT_PUBLIC_SITE_URL,
+    DEFAULT_SITE_URL,
+    true
+  );
 }
 
 /**
