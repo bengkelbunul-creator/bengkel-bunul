@@ -1,5 +1,8 @@
 import { ReservationFormData } from "./validations";
-import { getSiteHost } from "./site";
+import { getSiteHost, getWhatsAppUrl } from "./site";
+
+export const HERO_WHATSAPP_MESSAGE =
+  "Halo Bengkel Mobil Bunul, saya ingin konsultasi mengenai servis kendaraan saya.";
 
 export function formatWhatsAppMessage(data: ReservationFormData): string {
   const waktuText =
@@ -7,7 +10,8 @@ export function formatWhatsAppMessage(data: ReservationFormData): string {
       ? "Sesi Pagi (08:00 - 12:00 WIB)"
       : "Sesi Siang (12:00 - 16:00 WIB)";
 
-  const platText = data.plat && data.plat.trim() ? data.plat.toUpperCase() : "Tidak diisi";
+  const platText =
+    data.plat && data.plat.trim() ? data.plat.toUpperCase() : "Tidak diisi";
 
   return `🔧 *RESERVASI SERVIS: BENGKEL MOBIL BUNUL*
 
@@ -23,7 +27,6 @@ _Mohon konfirmasi ketersediaan antrean teknisi. Dikirim melalui website resmi ${
 }
 
 export function generateWhatsAppURL(data: ReservationFormData): string {
-  const adminNumber = process.env.NEXT_PUBLIC_WA_ADMIN_NUMBER || "6285100207777";
   const message = formatWhatsAppMessage(data);
-  return `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+  return getWhatsAppUrl(message);
 }

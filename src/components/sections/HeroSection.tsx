@@ -7,7 +7,8 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
-import { BUSINESS_INFO } from "@/lib/site";
+import { BUSINESS_INFO, getWhatsAppUrl } from "@/lib/site";
+import { HERO_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 import { FallbackImage } from "@/components/ui/FallbackImage";
 import { SectionLink } from "@/components/ui/SectionLink";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -125,10 +126,12 @@ export function HeroSection() {
               </SectionLink>
 
               <TrackedLink
-                href={BUSINESS_INFO.phoneHref}
-                eventName="phone_click"
+                href={getWhatsAppUrl(HERO_WHATSAPP_MESSAGE)}
+                eventName="whatsapp_click"
                 eventLocation="hero"
-                aria-label={`Telepon ${BUSINESS_INFO.legalName} di ${BUSINESS_INFO.phoneDisplay}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat WhatsApp ${BUSINESS_INFO.legalName} di ${BUSINESS_INFO.phoneDisplay}`}
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/75 bg-secondary/45 hover:bg-white/15 px-5 py-3.5 font-label text-sm sm:text-base font-semibold text-white backdrop-blur-sm transition-[transform,background-color] duration-150 active:scale-[0.97] whitespace-nowrap"
               >
                 <WhatsAppGlyph className="h-4 w-4 fill-current text-tertiary-accent shrink-0" />

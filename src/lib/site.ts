@@ -1,6 +1,8 @@
 const DEFAULT_SITE_URL = "https://bengkelbunul.co.id";
 const CANONICAL_HOST = "bengkelbunul.co.id";
 const DEFAULT_GMAPS_PLACE_URL = "https://maps.app.goo.gl/QLF9aaYVhBQ5PJUR6";
+const DEFAULT_WA_NUMBER = "6285100207777";
+const WA_NUMBER_PATTERN = /^62\d{8,13}$/;
 
 export interface SiteEnv {
   NODE_ENV?: string;
@@ -123,6 +125,34 @@ export function getGoogleMapsPlaceUrl(): string {
   );
 }
 
+/**
+ * Normalizes and validates the WhatsApp admin number from env (international 62... format),
+ * falling back to DEFAULT_WA_NUMBER when unset or malformed.
+ */
+export function getWhatsAppNumber(
+  rawNumber: string | undefined = process.env.NEXT_PUBLIC_WA_ADMIN_NUMBER
+): string {
+  const trimmed = rawNumber?.trim();
+  if (!trimmed) return DEFAULT_WA_NUMBER;
+
+  const normalized = trimmed.replace(/[\s\-()+]/g, "");
+  if (!WA_NUMBER_PATTERN.test(normalized)) {
+    return DEFAULT_WA_NUMBER;
+  }
+
+  return normalized;
+}
+
+/**
+ * Builds a verified wa.me URL, optionally pre-filling a UTF-8 encoded message.
+ */
+export function getWhatsAppUrl(message?: string, rawNumber?: string): string {
+  const base = `https://wa.me/${getWhatsAppNumber(rawNumber)}`;
+  const trimmedMessage = message?.trim();
+  if (!trimmedMessage) return base;
+  return `${base}?text=${encodeURIComponent(trimmedMessage)}`;
+}
+
 export const BUSINESS_INFO = {
   legalName: "Bengkel Mobil Bunul",
   shortName: "Bengkel Bunul",
@@ -134,9 +164,9 @@ export const BUSINESS_INFO = {
   fullAddress:
     "Jl. Warinoi III, Bunulrejo, Kec. Blimbing, Kota Malang, Jawa Timur 65126",
   phoneDisplay: "0851-0020-7777",
-  phoneHref: "tel:+6285100207777",
-  phoneE164: "+6285100207777",
-  whatsappUrl: "https://wa.me/6285100207777",
+  phoneHref: `tel:+${DEFAULT_WA_NUMBER}`,
+  phoneE164: `+${DEFAULT_WA_NUMBER}`,
+  whatsappUrl: getWhatsAppUrl(),
   openingHoursLabel: "Setiap Hari: 08:00 - 17:00 WIB",
   coordinates: {
     latitude: -7.9623831,
