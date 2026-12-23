@@ -81,7 +81,6 @@ export const metadata: Metadata = {
   verification: googleVerification ? { google: googleVerification } : undefined,
   icons: {
     icon: "/images/logo-bengkel-bunul.png",
-    apple: "/images/logo-bengkel-bunul.png",
   },
 };
 
