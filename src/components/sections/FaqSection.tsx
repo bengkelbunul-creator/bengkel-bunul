@@ -52,7 +52,7 @@ export function FaqSection() {
                   className="faq-chevron w-4 h-4 text-accent-amber-deep shrink-0"
                   aria-hidden="true"
                 />
-                <span>{item.question}</span>
+                <h3>{item.question}</h3>
               </summary>
               <div className="px-5 pb-5 pt-1 pl-12 font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                 <p>{item.answer}</p>
