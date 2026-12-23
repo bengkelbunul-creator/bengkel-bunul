@@ -50,14 +50,24 @@ export function isIndexingAllowed(env: SiteEnv = process.env): boolean {
   return true;
 }
 
+export interface RobotsRule {
+  userAgent: string | string[];
+  allow?: string | string[];
+  disallow?: string | string[];
+}
+
 export interface RobotsConfig {
-  rules: {
-    userAgent: string;
-    allow?: string;
-    disallow?: string;
-  };
+  rules: RobotsRule | RobotsRule[];
   sitemap?: string;
 }
+
+const AI_SEARCH_CRAWLERS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "ClaudeBot",
+  "PerplexityBot",
+];
 
 /**
  * Generates robots.txt directives, blocking crawlers outside canonical production.
@@ -73,10 +83,16 @@ export function getRobotsConfig(env: SiteEnv = process.env): RobotsConfig {
   }
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+      },
+      {
+        userAgent: AI_SEARCH_CRAWLERS,
+        allow: "/",
+      },
+    ],
     sitemap: `${DEFAULT_SITE_URL}/sitemap.xml`,
   };
 }
