@@ -106,11 +106,11 @@ export function FeaturedServicesSection() {
                     />
                   </div>
                   <h3 className="font-headline text-[13px] sm:text-sm font-bold text-secondary leading-snug">
-                    {service.title}
+                    <span className="block">{service.title}</span>{" "}
+                    <span className="mt-1 block font-body text-[11px] sm:text-xs font-normal text-on-surface-variant leading-snug">
+                      {service.subtitle}
+                    </span>
                   </h3>
-                  <p className="mt-1 font-body text-[11px] sm:text-xs text-on-surface-variant leading-snug">
-                    {service.subtitle}
-                  </p>
                 </div>
               </article>
             );
