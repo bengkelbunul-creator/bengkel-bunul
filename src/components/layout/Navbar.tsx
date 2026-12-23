@@ -152,7 +152,7 @@ export function Navbar() {
             aria-label={`${BUSINESS_INFO.legalName} Beranda`}
           >
             <div
-              className={`relative w-10 h-10 shrink-0 rounded-xl bg-white p-1.5 transition-[border-color,box-shadow] duration-200 ${
+              className={`flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-white p-0.5 transition-[border-color,box-shadow] duration-200 ${
                 isScrolled
                   ? "border border-border-light shadow-xs"
                   : "border border-border-light/60 shadow-md"
@@ -161,9 +161,10 @@ export function Navbar() {
               <Image
                 src="/images/logo-bengkel-bunul.png"
                 alt={`Logo ${BUSINESS_INFO.legalName}`}
-                fill
-                sizes="40px"
-                className="object-contain p-0.5 pointer-hover-zoom transition-transform duration-200 ease-industrial"
+                width={40}
+                height={40}
+                loading="eager"
+                className="h-full w-full object-contain pointer-hover-zoom transition-transform duration-200 ease-industrial"
               />
             </div>
             <div className="flex flex-col min-w-0">

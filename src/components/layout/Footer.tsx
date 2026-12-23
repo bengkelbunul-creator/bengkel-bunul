@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import servicesData from "@/data/services.json";
 import { SectionLink } from "@/components/ui/SectionLink";
+import { ServiceFooterLink } from "@/components/ui/ServiceFooterLink";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import {
   BUSINESS_INFO,
@@ -173,13 +174,13 @@ export function Footer() {
             <ul className="space-y-2 font-body text-xs text-surface-container-high">
               {servicesData.map((service) => (
                 <li key={service.id}>
-                  <SectionLink
-                    href="#layanan"
+                  <ServiceFooterLink
+                    serviceId={service.id}
                     className="inline-flex items-center gap-2 py-0.5 hover:text-tertiary-accent transition-colors"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-accent-amber-deep shrink-0" />
                     <span>{service.title}</span>
-                  </SectionLink>
+                  </ServiceFooterLink>
                 </li>
               ))}
             </ul>
@@ -201,9 +202,9 @@ export function Footer() {
               </p>
             </div>
 
-            <h4 className="font-label text-xs uppercase tracking-wider text-surface-container-high mb-2 font-bold">
+            <p className="font-label text-xs uppercase tracking-wider text-surface-container-high mb-2 font-bold">
               Hubungi WhatsApp Resmi ({BUSINESS_INFO.phoneDisplay})
-            </h4>
+            </p>
             <TrackedLink
               href={BUSINESS_INFO.whatsappUrl}
               eventName="whatsapp_click"

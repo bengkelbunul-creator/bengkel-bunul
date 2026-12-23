@@ -42,7 +42,8 @@
     "description": "Panduan pemeriksaan awal sistem pendingin dan radiator agar terhindar dari overheat.",
     "platform": "YouTube Shorts",
     "platformUrl": "https://www.youtube.com/shorts/PFfrzpCfef0",
-    "thumbnail": "https://i.ytimg.com/vi/PFfrzpCfef0/oar2.jpg"
+    "thumbnail": "https://i.ytimg.com/vi/PFfrzpCfef0/oar2.jpg",
+    "uploadDate": "2026-10-23T22:23:23-07:00"
   },
   {
     "id": "vid-6",
@@ -51,6 +52,7 @@
     "description": "Perawatan dan pengecekan sistem AC mobil agar kabin kembali sejuk optimal.",
     "platform": "YouTube Shorts",
     "platformUrl": "https://www.youtube.com/shorts/eFkGuWFy_ns",
-    "thumbnail": "https://i.ytimg.com/vi/eFkGuWFy_ns/oar2.jpg"
+    "thumbnail": "https://i.ytimg.com/vi/eFkGuWFy_ns/oar2.jpg",
+    "uploadDate": "2026-07-21T00:01:31-07:00"
   }
 ]

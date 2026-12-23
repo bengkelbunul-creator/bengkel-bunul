@@ -202,14 +202,12 @@ body {
   content: "";
 }
 
-/* Native Accordions (<details> + ::details-content) */
-.faq-summary,
-.service-summary {
+/* Native Accordion (<details> + ::details-content) */
+.faq-summary {
   list-style: none;
 }
 
-.faq-summary::-webkit-details-marker,
-.service-summary::-webkit-details-marker {
+.faq-summary::-webkit-details-marker {
   display: none;
 }
 
@@ -221,29 +219,18 @@ details[open] > .faq-summary > .faq-chevron {
   transform: rotate(0deg);
 }
 
-.service-chevron {
-  transform: rotate(0deg);
-}
-
-details[open] > .service-summary .service-chevron {
-  transform: rotate(180deg);
-}
-
-.faq-accordion details::details-content,
-.service-accordion details::details-content {
+.faq-accordion details::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
   contain: layout;
 }
 
-.faq-accordion details:not([open])::details-content,
-.service-accordion details:not([open])::details-content {
+.faq-accordion details:not([open])::details-content {
   block-size: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .faq-chevron,
-  .service-chevron {
+  .faq-chevron {
     transition: transform 0.2s var(--ease-out);
   }
 
@@ -252,13 +239,6 @@ details[open] > .service-summary .service-chevron {
       block-size 0.28s var(--ease-industrial),
       content-visibility 0.28s allow-discrete,
       display 0.28s allow-discrete;
-  }
-
-  .service-accordion details::details-content {
-    transition:
-      block-size 0.18s var(--ease-out),
-      content-visibility 0.18s allow-discrete,
-      display 0.18s allow-discrete;
   }
 }
 
