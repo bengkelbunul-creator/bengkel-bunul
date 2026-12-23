@@ -59,7 +59,7 @@ export function HeroSection() {
             src="/images/hero/hero-workshop.webp"
             alt={`Teknisi terlatih menjelaskan hasil scanner OBD-2 kepada pelanggan di workshop ${BUSINESS_INFO.legalName}`}
             fill
-            quality={90}
+            quality={75}
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 1023px) 100vw, (max-width: 1810px) 1050px, 58vw"
@@ -95,6 +95,9 @@ export function HeroSection() {
 
             {/* Hero Display Headline */}
             <h1 className="font-headline text-[34px] min-[390px]:text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] leading-[1.15]">
+              <span className="mb-2 block font-label text-xs sm:text-sm font-bold uppercase tracking-[0.08em] leading-snug text-tertiary-fixed">
+                Bengkel Mobil Malang
+              </span>{" "}
               Servis Hemat,
               <br />
               <span className="mt-2 inline-block rounded-lg bg-tertiary-accent px-3.5 py-1 sm:px-4 text-secondary shadow-lg shadow-tertiary-accent/20">

@@ -95,7 +95,7 @@ const SECTION_CONFIGS = {
     outputDir: path.join(process.cwd(), "public", "images", "hero"),
     defaultWidth: 1920,
     defaultHeight: 1280,
-    quality: 90,
+    quality: 75,
     resolveTarget: (_filename) => "hero-workshop.webp",
   },
   about: {
