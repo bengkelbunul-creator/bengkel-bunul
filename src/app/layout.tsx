@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Public_Sans } from "next/font/google";
 import Script from "next/script";
+import servicesData from "@/data/services.json";
+import videosData from "@/data/videos.json";
 import { getGaMeasurementId } from "@/lib/analytics";
+import { buildSiteJsonLdGraph } from "@/lib/json-ld";
 import {
   BUSINESS_INFO,
   getGoogleMapsPlaceUrl,
   getSiteUrl,
   isIndexingAllowed,
-  OFFICIAL_SOCIAL_LINKS,
 } from "@/lib/site";
 import "./globals.css";
 
@@ -84,63 +86,12 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "AutoRepair",
-  "@id": `${siteUrl}/#autorepair`,
-  name: BUSINESS_INFO.legalName,
-  description:
-    "Bengkel spesialis perbaikan dan servis mobil di Kota Malang dengan teknisi terlatih, scanner OBD-2, dan garansi 1.000 KM / 30 Hari.",
-  image: `${siteUrl}/images/hero/hero-workshop.webp`,
-  logo: `${siteUrl}/images/logo-bengkel-bunul.png`,
-  telephone: BUSINESS_INFO.phoneE164,
-  url: siteUrl,
-  hasMap: googleMapsPlaceUrl,
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Kota Malang",
-    },
-    {
-      "@type": "AdministrativeArea",
-      name: "Malang Raya",
-    },
-  ],
-  sameAs: [
-    googleMapsPlaceUrl,
-    ...OFFICIAL_SOCIAL_LINKS.map((social) => social.url),
-  ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: BUSINESS_INFO.streetAddress,
-    addressLocality: BUSINESS_INFO.addressLocality,
-    addressRegion: BUSINESS_INFO.addressRegion,
-    postalCode: BUSINESS_INFO.postalCode,
-    addressCountry: BUSINESS_INFO.addressCountry,
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: BUSINESS_INFO.coordinates.latitude,
-    longitude: BUSINESS_INFO.coordinates.longitude,
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "08:00",
-      closes: "17:00",
-    },
-  ],
-  priceRange: "$$",
-};
+const jsonLd = buildSiteJsonLdGraph({
+  siteUrl,
+  googleMapsPlaceUrl,
+  services: servicesData,
+  videos: videosData,
+});
 
 export default function RootLayout({
   children,
