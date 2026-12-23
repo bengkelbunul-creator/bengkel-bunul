@@ -24,8 +24,13 @@ export function ServiceFooterLink({
     <Link
       href="#layanan"
       onClick={(e) => {
+        e.preventDefault();
         dispatchServiceItemSelect(serviceId);
-        smoothScrollTo("layanan", e);
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          smoothScrollTo("layanan", e);
+        } else if (window.history) {
+          window.history.replaceState(null, "", "#layanan");
+        }
       }}
       className={className}
     >

@@ -6,11 +6,11 @@ const contentSecurityPolicyReportOnly = [
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.netlify.app https://*.netlify.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://maps.googleapis.com https://maps.gstatic.com https://i.ytimg.com https://lh3.googleusercontent.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://maps.googleapis.com https://maps.gstatic.com https://i.ytimg.com https://lh3.googleusercontent.com https://*.netlify.app https://*.netlify.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://maps.googleapis.com https://maps.gstatic.com",
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://maps.googleapis.com https://maps.gstatic.com https://*.netlify.app https://*.netlify.com",
   "frame-src 'self' https://www.google.com https://maps.google.com https://www.tiktok.com https://*.tiktok.com https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com",
 ].join("; ");
 

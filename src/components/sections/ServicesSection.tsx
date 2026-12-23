@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import {
   ArrowRight,
@@ -69,7 +70,32 @@ function formatServiceCounter(index: number, total: number): string {
   return `${current} / ${all}`;
 }
 
+const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
+
+function subscribeDesktopMedia(callback: () => void): () => void {
+  const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot(): boolean {
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+function getDesktopServerSnapshot(): boolean {
+  return true;
+}
+
+function useIsDesktop(): boolean {
+  return useSyncExternalStore(
+    subscribeDesktopMedia,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
+}
+
 export function ServicesSection() {
+  const isDesktop = useIsDesktop();
   const [activeIndex, setActiveIndex] = useState(0);
   const [openItems, setOpenItems] = useState<Record<string, boolean>>(() => ({
     [SERVICES[0]?.id ?? "berkala"]: true,
@@ -127,7 +153,7 @@ export function ServicesSection() {
         prev[serviceId] ? prev : { ...prev, [serviceId]: true }
       );
 
-      if (window.matchMedia("(min-width: 1024px)").matches) {
+      if (window.matchMedia(DESKTOP_MEDIA_QUERY).matches) {
         tabRefs.current[idx]?.focus({ preventScroll: true });
       } else {
         const prefersReducedMotion = window.matchMedia(
@@ -238,6 +264,9 @@ export function ServicesSection() {
             {SERVICES.map((service, idx) => {
               const isDesktopActive = idx === activeIndex;
               const isMobileOpen = Boolean(openItems[service.id]);
+              const isPanelHidden = isDesktop
+                ? !isDesktopActive
+                : !isMobileOpen;
               const isAmberAccent = idx % 2 === 1;
 
               return (
@@ -293,8 +322,14 @@ export function ServicesSection() {
                   {/* Single Service Panel (collapsible on < lg, always full height in stacked grid on lg+) */}
                   <div
                     id={`service-panel-${service.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`service-tab-${service.id}`}
+                    role={isDesktop ? "tabpanel" : "region"}
+                    aria-labelledby={
+                      isDesktop
+                        ? `service-tab-${service.id}`
+                        : `service-accordion-${service.id}`
+                    }
+                    aria-hidden={isPanelHidden || undefined}
+                    inert={isPanelHidden}
                     className={`grid transition-[grid-template-rows,visibility] duration-200 ease-[var(--ease-out)] lg:flex-1 lg:grid-rows-[1fr] ${
                       isMobileOpen
                         ? "grid-rows-[1fr] max-lg:visible"
