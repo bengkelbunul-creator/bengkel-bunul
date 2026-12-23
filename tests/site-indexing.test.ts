@@ -121,10 +121,22 @@ test("getRobotsConfig allows crawling and exposes canonical sitemap on productio
       NEXT_PUBLIC_SITE_URL: "https://bengkelbunul.co.id",
     }),
     {
-      rules: {
-        userAgent: "*",
-        allow: "/",
-      },
+      rules: [
+        {
+          userAgent: "*",
+          allow: "/",
+        },
+        {
+          userAgent: [
+            "OAI-SearchBot",
+            "ChatGPT-User",
+            "GPTBot",
+            "ClaudeBot",
+            "PerplexityBot",
+          ],
+          allow: "/",
+        },
+      ],
       sitemap: "https://bengkelbunul.co.id/sitemap.xml",
     }
   );
