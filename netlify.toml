@@ -1,6 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
   publish = ".next"
+  ignore = "git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)*.md' ':(exclude)docs/' ':(exclude).agents/' ':(exclude).github/' ':(exclude)tests/'"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -20,3 +20,13 @@ Operational notes for deploying **Bengkel Mobil Bunul** (`bengkelbunul-creator/b
 2. Add `bengkelbunul.co.id` in Google Search Console (URL prefix → HTML tag) and copy the `content` token.
 3. Set `NEXT_PUBLIC_SITE_URL=https://bengkelbunul.co.id` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<token>` in Netlify Production env vars, then run **Clear cache and deploy site**.
 4. Confirm `https://bengkelbunul.co.id/robots.txt` returns `Allow: /` and `Sitemap: https://bengkelbunul.co.id/sitemap.xml`, click **Verify** in GSC, submit `sitemap.xml`, and update the GA4 Web Stream URL to `https://bengkelbunul.co.id`.
+
+## 4. Saving Netlify Credits (Free Plan: 300 credits/month)
+
+On Netlify's credit-based Free Plan, **production deploys (`main`) cost 15 credits**, **Deploy Previews / Branch Deploys cost 0 credits**, bandwidth costs **20 credits/GB**, web requests cost **2 credits / 10,000**, and failed deploys/rollbacks cost **0 credits**.
+
+- **Develop on feature branches (`feat/...`):** run `npm run typecheck`, `npm test`, `npm run lint`, and `npm run build` locally before pushing.
+- **Use PR Deploy Previews (0 credits) for visual QA:** review desktop/mobile changes on the preview URL, and batch multiple small edits into a single release PR before merging to `main` (target ≤ 4 production merges/month ≈ 60 credits, keeping ~240 credits for real traffic).
+- **Never click "Publish deploy" on a Deploy Preview:** Deploy Previews build with `CONTEXT=deploy-preview`, which bakes `Disallow: /` and `noindex, nofollow` into production. Always merge PRs into `main` so production builds with `CONTEXT=production`.
+- **Automatic skip for non-runtime edits:** `netlify.toml` defines `[build].ignore` so commits touching only `*.md`, `docs/`, `.agents/`, `.github/`, or `tests/` exit `0` and skip building. For ad-hoc non-release commits on `main`, include `[skip netlify]` in the commit message.
+- **Keep images compressed:** run `npm run optimize:images` for any new **Workshop** photos to minimize bandwidth credit usage.
